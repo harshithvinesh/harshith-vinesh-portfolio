@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Harshith Vinesh · portfolio</title>
+<meta name="description" content="Harshith's portfolio, written by hand with a fountain pen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+:root {
+  --paper: #f6f2e9; --dot: #d8d0bf; --text: #16161a; --muted: #6c675d; --tomato: #ff5a36; --ink: #0f4c5c;
+  --serif: 'Instrument Serif', Georgia, serif;
+  --hand: 'Caveat', 'Bradley Hand', cursive;
+  --sans: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: auto; }
+body { position: relative; background-color: var(--paper); color: var(--text); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px); background-size: 26px 26px; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: .3; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .32 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+main, footer { position: relative; z-index: 2; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 56px); }
+.kicker { font: 700 12px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
+.hand { font-family: var(--hand); color: var(--ink); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px; font: 500 15px var(--sans); background: var(--text); color: #fff; transition: background .25s, transform .2s; }
+.btn:hover { background: var(--ink); transform: translateY(-1px); }
+.btn.ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--text); }
+.btn.ghost:hover { background: var(--text); color: #fff; }
+
+/* things the pen writes: one span per character */
+.writes .word { display: inline-block; white-space: nowrap; }
+.writes .ch { display: inline-block; opacity: 0; filter: blur(1.5px); transform: translateY(3px); transition: opacity .18s, filter .18s, transform .18s; }
+.writes .ch.on { opacity: 1; filter: none; transform: none; }
+.reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: none; }
+body.static .writes .ch, body.static .reveal, body.static .fade { opacity: 1 !important; filter: none !important; transform: none !important; }
+
+/* nav */
+.nav { position: fixed; z-index: 60; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px clamp(18px, 4vw, 40px); transition: background .3s, box-shadow .3s, opacity .6s; }
+.nav.paper { background: rgba(246, 242, 233, .82); backdrop-filter: blur(10px); box-shadow: 0 1px 0 rgba(22, 22, 26, .06); }
+.nav .logo { font: italic 400 26px var(--serif); }
+.nav .links { display: flex; gap: 28px; font-size: 15px; }
+.nav .links a { position: relative; }
+.nav .links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px; border-radius: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
+.nav .links a:hover::after { transform: scaleX(1); }
+.nav .btn { padding: 10px 18px; font-size: 14px; }
+.fade { opacity: 0; transition: opacity .6s, transform .6s; transform: translateY(8px); }
+.fade.show { opacity: 1; transform: none; }
+.nav.fade { transform: none; }
+
+/* hero */
+.hero { position: relative; min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 110px 18px 120px; }
+.hero .doodle { position: absolute; inset: 0; z-index: 0; }
+.hero .inner { position: relative; z-index: 1; display: grid; justify-items: center; gap: 14px; pointer-events: none; }
+.hero .inner a { pointer-events: auto; }
+.hi { font: 600 36px/1 var(--hand); color: var(--ink); transform: rotate(-2deg); min-height: 1.1em; }
+#word { width: min(880px, 92vw); aspect-ratio: 760 / 300; display: block; margin-top: -10px; }
+.headline { font: 400 clamp(30px, 4.4vw, 50px)/1.1 var(--serif); letter-spacing: -.01em; max-width: 20ch; margin-top: -6px; }
+.headline em { font-style: italic; }
+.subline { max-width: 52ch; color: var(--muted); font-size: 17px; }
+.ctas { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+.hint { position: absolute; left: 0; right: 0; bottom: 28px; z-index: 1; font: 500 22px var(--hand); color: var(--muted); pointer-events: none; }
+.clear { position: absolute; right: 140px; bottom: 28px; z-index: 3; font: 600 22px var(--hand); color: var(--muted); display: none; }
+.clear.on { display: block; }
+.bottle { position: absolute; z-index: 3; right: clamp(16px, 5vw, 70px); bottom: 54px; width: 90px; rotate: -6deg; cursor: pointer; border-radius: 12px; }
+.bottle svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dip-note { position: absolute; z-index: 3; right: calc(clamp(16px, 5vw, 70px) + 96px); bottom: 118px; font: 600 21px var(--hand); color: var(--ink); rotate: -8deg; pointer-events: none; }
+.dip-note::after { content: '↘'; margin-left: 4px; }
+
+/* sections */
+section.block { padding-top: clamp(110px, 13vw, 170px); }
+.block h2 { font: 700 clamp(40px, 5.6vw, 68px)/1.08 var(--hand); color: var(--ink); max-width: 18ch; margin: 10px 0 18px; }
+.about p.text { max-width: 60ch; font-size: 19px; }
+.pills { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.pills li { padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(22, 22, 26, .25); font-size: 15px; background: rgba(255, 255, 255, .35); }
+
+.steps { display: grid; gap: clamp(70px, 9vw, 120px); margin-top: 60px; }
+.step { display: grid; grid-template-columns: auto 1fr 140px; gap: 26px; align-items: center; width: min(640px, 100%); }
+.step:nth-child(even) { margin-left: auto; }
+.step .num { position: relative; width: 88px; height: 88px; display: grid; place-items: center; font: 400 66px/1 var(--serif); }
+.step h3 { font: 700 38px/1 var(--hand); color: var(--ink); }
+.step p { color: var(--muted); font-size: 16px; margin-top: 6px; max-width: 34ch; }
+.step .icon { width: 140px; height: 120px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 34px; margin-top: 64px; }
+.card { position: relative; display: block; background: #fff; padding: 12px 12px 18px; box-shadow: 0 18px 34px -22px rgba(40, 30, 10, .45), 0 1px 0 rgba(0,0,0,.04);
+  transform: rotate(var(--r)) translateY(18px); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
+.card.in { opacity: 1; transform: rotate(var(--r)); }
+.card.in:hover { transform: rotate(0deg) translateY(-6px); }
+.card::before { content: ''; position: absolute; left: 50%; top: -12px; width: 92px; height: 26px; translate: -50% 0; rotate: -2deg; background: rgba(232, 222, 190, .8); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #eee; }
+.card h3 { font: 700 30px/1.1 var(--hand); color: var(--ink); margin-top: 12px; }
+.card p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+.card .tag { position: absolute; right: 18px; top: 20px; padding: 2px 8px; border-radius: 4px; background: var(--text); color: #fff; font: 700 10px var(--sans); letter-spacing: .12em; }
+
+.contact { position: relative; text-align: center; padding-bottom: 90px; }
+.contact h2 { margin-left: auto; margin-right: auto; }
+.contact .say { position: relative; margin-top: 34px; padding: 18px 30px; font-size: 18px; }
+.contact .say-wrap { position: relative; display: inline-block; }
+.contact .links { display: flex; justify-content: center; gap: 28px; margin-top: 30px; font: 600 26px var(--hand); color: var(--ink); }
+.contact .links a { border-bottom: 1.5px solid currentColor; }
+.seal { position: absolute; width: 74px; height: 74px; pointer-events: none; opacity: 0; transform: scale(1.3) rotate(-14deg); }
+.seal.on { animation: press .55s cubic-bezier(.3,1.6,.5,1) forwards; }
+@keyframes press { 0% { opacity: 0; transform: scale(1.3) rotate(-14deg); } 60% { opacity: 1; transform: scale(.96) rotate(-9deg); } 100% { opacity: 1; transform: scale(1) rotate(-10deg); } }
+body.static .seal { opacity: 1; transform: rotate(-10deg); animation: none; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding: 30px clamp(18px, 4vw, 40px) 36px; font-size: 13px; color: var(--muted); }
+footer .hand { font-size: 20px; color: var(--muted); }
+
+/* ink layer, pen, drops */
+#ink { position: absolute; left: 0; top: 0; z-index: 40; pointer-events: none; overflow: visible; }
+#ink path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#pen { position: absolute; left: 0; top: 0; z-index: 50; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+#pen svg { position: absolute; display: block; overflow: visible; }
+.drop { position: absolute; z-index: 49; width: 7px; height: 9px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; pointer-events: none; animation: fall .7s cubic-bezier(.5,0,1,.5) forwards; }
+@keyframes fall { to { transform: translateY(70px) scale(.7); opacity: 0; } }
+
+
+/* photo + stickers in the hero's side space (original art, comic/anime flavoured) */
+.stickers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.stk { position: absolute; pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-drag: none;
+  --x: 0px; --y: 0px; transform: translate(var(--x), var(--y)) rotate(var(--r, 0deg)) scale(var(--s, 1));
+  filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 10px rgba(40,30,10,.18));
+  opacity: 0; scale: .6; transition: opacity .35s, scale .45s cubic-bezier(.3,1.7,.5,1), filter .2s; }
+.stk.show { opacity: 1; scale: 1; }
+.stk:hover { --s: 1.06; }
+.stk.drag { cursor: grabbing; --s: 1.1; filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 18px 18px rgba(40,30,10,.22)); }
+.stk svg { display: block; width: 100%; height: auto; overflow: visible; }
+.polaroid { width: 210px; --r: -6deg; left: clamp(20px, 4vw, 70px); top: 19%; container-type: inline-size; transform-origin: 22% 22%; z-index: 3; filter: drop-shadow(0 14px 16px rgba(40,30,10,.22)); }
+.pol-inner { position: relative; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,1.25,.5,1); }
+.pol-face { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pol-front { position: relative; background: #fff; padding: 10px 10px 40px; }
+.pol-back { position: absolute; inset: 0; transform: rotateY(180deg); background: #fbf8f0; padding: 9cqw 9cqw; font: 600 9cqw/1.25 var(--hand); color: var(--ink); display: flex; flex-direction: column; justify-content: center; }
+.pol-back b { font-size: 12cqw; }
+.pol-back small { display: block; font-size: 7cqw; color: var(--muted); margin-top: 4cqw; }
+.polaroid.open { scale: 1.3; --s: 1; }
+.polaroid.open .pol-inner { transform: perspective(900px) rotateY(180deg); }
+.pol-splash { position: absolute; z-index: 1; pointer-events: none; overflow: visible; transform-origin: 50% 50%; }
+.pol-hi { position: absolute; z-index: 4; pointer-events: auto; font: 700 26px/1.2 var(--hand); color: #fff; white-space: nowrap; translate: -50% 0; opacity: 0; transition: opacity .5s; border-bottom: 1.5px solid rgba(255,255,255,.6); }
+.pol-hi.show { opacity: 1; }
+#pen { transition: opacity .3s; }
+body.photo-open #pen { opacity: 0; }
+.ink-drop { position: absolute; z-index: 49; width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; pointer-events: none; }
+.polaroid.drag { filter: drop-shadow(0 22px 22px rgba(40,30,10,.26)); }
+.polaroid .pol-front img { display: block; width: 100%; height: auto; pointer-events: none; } /* whole picture, never cropped */
+.polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 6px; text-align: center; font: 600 22px var(--hand); color: var(--ink); }
+.polaroid::before { content: ''; position: absolute; left: 50%; top: -12px; width: 86px; height: 24px; translate: -50% 0; rotate: 3deg; background: rgba(232, 222, 190, .85); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.stk-pow { width: 138px; --r: 8deg; left: clamp(150px, 14vw, 240px); top: 60%; }
+.stk-sugoi { width: 150px; --r: -7deg; left: clamp(24px, 3.5vw, 60px); top: 72%; }
+.stk-can { width: 112px; height: auto; --r: 8deg; right: clamp(40px, 6vw, 110px); top: 15%; }
+.stk-wall { width: 160px; --r: 4deg; left: clamp(20px, 3vw, 50px); top: 85%; }
+.stk-hammer { width: 100px; --r: -14deg; right: clamp(22px, 2.5vw, 44px); top: 64%; }
+.stk-hero { width: 134px; height: auto; --r: -6deg; right: clamp(175px, 15vw, 260px); top: 61%; }
+.stk-bot { width: 120px; --r: 5deg; right: clamp(40px, 5vw, 90px); top: 46%; }
+@media (max-width: 1240px) {
+  .stk-pow, .stk-sugoi, .stk-hero, .stk-bot, .stk-wall, .stk-hammer { display: none; }
+  .polaroid { width: 118px; top: 86px; left: 16px; }
+  .pol-front { padding: 6px 6px 26px; }
+  .polaroid { transform-origin: 0 0; }
+  .polaroid.open { scale: 1.9; }
+  .pol-hi { font-size: 22px; }
+  .polaroid figcaption { font-size: 15px; bottom: 3px; }
+  .polaroid::before { width: 56px; height: 16px; top: -8px; }
+  .stk-can { width: 60px; top: 84px; right: 22px; }
+}
+@media (max-width: 720px) {
+  .polaroid { width: 80px; top: 74px; left: 12px; }
+  .pol-front { padding: 5px 5px 18px; }
+  .polaroid { transform-origin: 0 0; }
+  .polaroid.open { scale: 2.6; }
+  .polaroid figcaption { font-size: 12px; bottom: 2px; }
+  .stk-can { width: 50px; top: 72px; right: 16px; }
+}
+body.static .stk { opacity: 1; scale: 1; transition: none; }
+@media (max-width: 900px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .nav .links { display: none; }
+  .steps { gap: 70px; }
+  .step, .step:nth-child(even) { grid-template-columns: auto 1fr; margin-left: 0; }
+  .step .icon { grid-column: 2; }
+  .cards { grid-template-columns: 1fr; gap: 50px; max-width: 420px; margin-left: auto; margin-right: auto; }
+  .hint { font-size: 20px; padding: 0 20px; }
+  .bottle { width: 70px; bottom: 74px; }
+  .dip-note { right: calc(clamp(16px, 5vw, 70px) + 74px); bottom: 130px; font-size: 19px; }
+  .clear { right: auto; left: 20px; }
+  .contact .links { flex-direction: column; gap: 10px; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .writes .ch, .reveal, .fade, .card { transition: none !important; }
+  #pen { display: none; }
+  .pol-inner { transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav fade" id="nav">
+  <a class="logo" href="#top" id="logo">harshith</a>
+  <nav class="links" aria-label="Main"><a href="#about">About</a><a href="#process">Process</a><a href="#work">Work</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#contact">Let's talk ↗</a>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <canvas class="doodle" aria-hidden="true"></canvas>
+    <div class="inner">
+      <p class="hi writes" id="hi"></p>
+      <h1 class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">portfolio</h1>
+      <canvas id="word" role="img" aria-label="portfolio, handwritten"></canvas>
+      <p class="headline fade" id="headline"></p>
+      <p class="subline fade" id="subline"></p>
+      <div class="ctas fade" id="ctas"><a class="btn" href="#work">See my work</a><a class="btn ghost" href="#contact">Let's talk ↗</a></div>
+    </div>
+
+    <div class="stickers" aria-hidden="false">
+      <figure class="stk polaroid" data-i="0" role="button" tabindex="0" aria-expanded="false" aria-label="Photo of Harshith Vinesh. Click to flip it over">
+        <div class="pol-inner">
+          <div class="pol-face pol-front"><img src="assets/me.jpg" alt="Harshith Vinesh" width="900" height="900"><figcaption>that's me ✌</figcaption></div>
+          <div class="pol-face pol-back" aria-hidden="true"><b>that's me</b><br>(and cartoon me)<br>hanamkonda · dec 2026<small>currently: websites + automations, powered by monster ⚡</small><small>tap again to flip back</small></div>
+        </div>
+      </figure>
+
+      <div class="stk stk-pow" data-i="1" aria-hidden="true"><svg viewBox="0 0 140 120">
+        <defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.4" fill="#f08c00" opacity=".55"/></pattern></defs>
+        <polygon points="70,4 82,30 110,10 102,42 136,40 110,62 134,86 100,82 104,114 78,92 64,118 56,90 26,108 34,78 4,74 30,56 8,30 40,36 38,6 58,30" fill="#ffd43b" stroke="#16161a" stroke-width="3" stroke-linejoin="round"/>
+        <polygon points="70,4 82,30 110,10 102,42 136,40 110,62 134,86 100,82 104,114 78,92 64,118 56,90 26,108 34,78 4,74 30,56 8,30 40,36 38,6 58,30" fill="url(#ht)"/>
+        <text x="71" y="74" text-anchor="middle" font-family="Satoshi, Arial Black, sans-serif" font-weight="700" font-style="italic" font-size="34" fill="#e03131" stroke="#16161a" stroke-width="2.4" paint-order="stroke" transform="rotate(-8 70 62)">POW!</text>
+      </svg></div>
+
+      <div class="stk stk-sugoi" data-i="2" aria-hidden="true"><svg viewBox="0 0 150 104">
+        <path d="M14 18 L40 10 L52 2 L64 12 L96 4 L104 14 L138 12 L130 30 L146 46 L128 56 L136 76 L106 72 L96 86 L80 74 L50 82 L44 70 L16 74 L22 56 L4 44 L20 34 Z" fill="#fff" stroke="#16161a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M58 80 L44 102 L72 78" fill="#fff" stroke="#16161a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M50 79 L70 77" stroke="#fff" stroke-width="5"/>
+        <text x="75" y="54" text-anchor="middle" font-family="Satoshi, Arial Black, sans-serif" font-weight="700" font-size="28" fill="#16161a" letter-spacing="1">SUGOI!</text>
+        <g stroke="#16161a" stroke-width="2.4" stroke-linecap="round"><path d="M8 4 L18 12"/><path d="M2 20 L12 22"/><path d="M142 2 L134 10"/></g>
+      </svg></div>
+
+      <img class="stk stk-can" data-i="3" src="assets/monster-cat.png" alt="" aria-hidden="true" width="285" height="520" draggable="false">
+
+      <img class="stk stk-hero" data-i="4" src="assets/spidey.png" alt="" aria-hidden="true" width="421" height="520" draggable="false">
+
+      <div class="stk stk-bot" data-i="5" aria-hidden="true"><svg viewBox="0 0 120 140">
+        <path d="M60 10 L60 26" stroke="#16161a" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="8" r="6" fill="#ff5a36" stroke="#16161a" stroke-width="3"/>
+        <rect x="18" y="26" width="84" height="62" rx="20" fill="#e9edf1" stroke="#16161a" stroke-width="3"/>
+        <rect x="28" y="40" width="64" height="32" rx="14" fill="#16161a"/>
+        <g class="bot-eyes"><ellipse cx="46" cy="56" rx="7" ry="8" fill="#5ee6d0"/><ellipse cx="74" cy="56" rx="7" ry="8" fill="#5ee6d0"/></g>
+        <rect x="8" y="48" width="10" height="20" rx="4" fill="#ff5a36" stroke="#16161a" stroke-width="3"/><rect x="102" y="48" width="10" height="20" rx="4" fill="#ff5a36" stroke="#16161a" stroke-width="3"/>
+        <rect x="36" y="92" width="48" height="30" rx="10" fill="#e9edf1" stroke="#16161a" stroke-width="3"/>
+        <circle cx="60" cy="107" r="6" fill="#5ee6d0" stroke="#16161a" stroke-width="2.4"/>
+        <text x="60" y="138" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="17" fill="#16161a">jarvis v0.1</text>
+      </svg></div>
+
+      <div class="stk stk-wall" data-i="6" aria-hidden="true"><svg viewBox="0 0 170 128">
+        <circle cx="86" cy="66" r="50" fill="#d9a079" stroke="#16161a" stroke-width="3"/>
+        <path d="M40 46 Q50 10 86 12 Q124 12 132 46 Q118 30 102 34 Q94 22 80 30 Q62 24 54 40 Z" fill="#3b2a20" stroke="#16161a" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M54 54 L76 60" stroke="#16161a" stroke-width="4" stroke-linecap="round"/><path d="M118 54 L96 60" stroke="#16161a" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="68" cy="72" rx="12" ry="10" fill="#fff" stroke="#16161a" stroke-width="2.6"/><ellipse cx="104" cy="72" rx="12" ry="10" fill="#fff" stroke="#16161a" stroke-width="2.6"/>
+        <circle cx="70" cy="73" r="3.4" fill="#16161a"/><circle cx="102" cy="73" r="3.4" fill="#16161a"/>
+        <g fill="#d9a079" stroke="#16161a" stroke-width="2.6"><rect x="22" y="78" width="13" height="22" rx="6"/><rect x="36" y="76" width="13" height="24" rx="6"/><rect x="122" y="76" width="13" height="24" rx="6"/><rect x="136" y="78" width="13" height="22" rx="6"/></g>
+        <rect x="6" y="90" width="158" height="34" fill="#b9b2a4" stroke="#16161a" stroke-width="3"/>
+        <g stroke="#16161a" stroke-width="2" fill="none"><path d="M6 107 L164 107"/><path d="M38 90 L38 107"/><path d="M78 90 L78 107"/><path d="M118 90 L118 107"/><path d="M152 90 L152 107"/><path d="M22 107 L22 124"/><path d="M58 107 L58 124"/><path d="M98 107 L98 124"/><path d="M138 107 L138 124"/></g>
+        <text x="146" y="22" text-anchor="middle" font-family="Caveat, cursive" font-weight="700" font-size="17" fill="#16161a" transform="rotate(10 146 22)">50m? cute.</text>
+      </svg></div>
+
+      <div class="stk stk-hammer" data-i="7" aria-hidden="true"><svg viewBox="0 0 130 150">
+        <g stroke="#16161a" stroke-width="2.6" stroke-linejoin="round" fill="#ffd43b">
+          <path d="M14 22 L30 34 L22 36 L36 52 L16 40 L24 38 Z"/><path d="M116 14 L104 32 L112 32 L100 50 L120 30 L112 30 Z"/><path d="M112 92 L124 106 L116 106 L126 122 L108 104 L116 104 Z"/></g>
+        <rect x="58" y="62" width="16" height="74" rx="5" fill="#7a4b2a" stroke="#16161a" stroke-width="3"/>
+        <g stroke="#16161a" stroke-width="2" opacity=".75"><path d="M58 76 L74 70"/><path d="M58 88 L74 82"/><path d="M58 100 L74 94"/><path d="M58 112 L74 106"/></g>
+        <circle cx="66" cy="140" r="7" fill="#7a4b2a" stroke="#16161a" stroke-width="3"/>
+        <rect x="26" y="26" width="80" height="40" rx="6" fill="#b8c0c8" stroke="#16161a" stroke-width="3"/>
+        <rect x="26" y="26" width="80" height="12" rx="4" fill="#e9edf1"/>
+        <rect x="26" y="26" width="80" height="40" rx="6" fill="none" stroke="#16161a" stroke-width="3"/>
+        <g fill="#16161a"><circle cx="36" cy="56" r="2.4"/><circle cx="96" cy="56" r="2.4"/><circle cx="36" cy="36" r="2.4"/><circle cx="96" cy="36" r="2.4"/></g>
+        <text x="66" y="58" text-anchor="middle" font-family="Satoshi, Arial Black, sans-serif" font-weight="700" font-size="14" letter-spacing="1" fill="#16161a">WORTHY?</text>
+      </svg></div>
+    </div>
+    <p class="hint fade" id="hint"></p>
+    <button class="clear" type="button" id="clear">clear ✕</button>
+    <span class="dip-note fade" id="dipnote">dip me</span>
+    <div class="bottle fade" id="bottle" role="button" tabindex="0" aria-label="Ink bottle: dip the pen to change the ink colour">
+      <svg viewBox="0 0 100 112" aria-hidden="true">
+        <defs>
+          <linearGradient id="glass" x1="0" x2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".25" stop-color="#e9eef3" stop-opacity=".25"/><stop offset=".8" stop-color="#cfd8e0" stop-opacity=".25"/><stop offset="1" stop-color="#9aa8b5" stop-opacity=".45"/></linearGradient>
+        </defs>
+        <ellipse cx="52" cy="106" rx="44" ry="5" fill="rgba(40,30,10,.16)"/>
+        <rect x="8" y="34" width="84" height="70" rx="12" fill="url(#glass)" stroke="rgba(60,72,90,.45)" stroke-width="1.4"/>
+        <rect class="ink-fill" x="12" y="52" width="76" height="48" rx="8" fill="#0f4c5c" opacity=".92"/>
+        <rect x="14" y="40" width="6" height="56" rx="3" fill="#fff" opacity=".5"/>
+        <path d="M30 34 L30 20 L70 20 L70 34" fill="url(#glass)" stroke="rgba(60,72,90,.45)" stroke-width="1.4"/>
+        <ellipse cx="50" cy="20" rx="21" ry="6.5" fill="#e8edf1" stroke="rgba(60,72,90,.55)" stroke-width="1.4"/>
+        <ellipse class="ink-fill" cx="50" cy="21" rx="16.5" ry="4.4" fill="#0f4c5c"/>
+        <ellipse class="ripple" cx="50" cy="21" rx="2" ry=".8" fill="none" stroke="#fff" stroke-width=".8" opacity="0"/>
+        <path d="M37 19 Q44 16.5 52 17" stroke="#fff" stroke-width="1" fill="none" opacity=".6"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="wrap block about" id="about">
+    <p class="kicker reveal">About me</p>
+    <h2 class="writes" id="about-h"></h2>
+    <p class="text reveal" id="about-text"></p>
+    <ul class="pills reveal" id="skills"></ul>
+  </section>
+
+  <section class="wrap block process" id="process">
+    <p class="kicker reveal">How I build</p>
+    <h2 class="writes" id="process-h">Talk, sketch, build, launch.</h2>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <section class="wrap block work" id="work">
+    <p class="kicker reveal">Selected work</p>
+    <h2 class="writes" id="work-h">Things I've made.</h2>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="wrap block contact" id="contact">
+    <p class="kicker reveal">Contact</p>
+    <h2 class="writes" id="contact-h">Let's make something people want to touch.</h2>
+    <div class="say-wrap reveal"><a class="btn say" id="say" href="#"></a></div>
+    <div class="links reveal"><a id="ig" target="_blank" rel="noopener"></a><a id="mail"></a></div>
+    <svg class="seal" id="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <defs><radialGradient id="wax" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#d7454a"/><stop offset=".55" stop-color="#a8192a"/><stop offset="1" stop-color="#6d0d17"/></radialGradient></defs>
+      <path d="M50 4 C63 3 70 9 79 13 C88 19 95 28 96 40 C98 52 95 60 92 69 C87 80 80 88 68 93 C57 98 44 97 34 94 C22 90 13 82 8 71 C3 60 3 48 6 37 C9 25 18 15 29 9 C36 5 43 4 50 4 Z" fill="url(#wax)"/>
+      <circle cx="50" cy="50" r="30" fill="none" stroke="#6d0d17" stroke-width="2.4" opacity=".55"/>
+      <circle cx="50" cy="50" r="27" fill="none" stroke="#e26a6f" stroke-width="1" opacity=".35"/>
+      <ellipse cx="36" cy="30" rx="12" ry="5" fill="#fff" opacity=".18" transform="rotate(-30 36 30)"/>
+    </svg>
+  </section>
+</main>
+
+<footer>
+  <span id="foot-left"></span>
+  <span class="hand">scroll back up, the pen rewinds ↑</span>
+</footer>
+
+<svg id="ink" aria-hidden="true"></svg>
+
+<div id="pen" aria-hidden="true">
+  <!-- Drawn fountain pen (no Higgsfield props): 44 × 300 units, nib tip at the bottom centre (22, 300) -->
+  <svg viewBox="0 0 44 300">
+    <defs>
+      <linearGradient id="lacquer" x1="0" x2="1"><stop offset="0" stop-color="#060a1f"/><stop offset=".33" stop-color="#4659a8"/><stop offset=".5" stop-color="#1b2766"/><stop offset="1" stop-color="#050818"/></linearGradient>
+      <linearGradient id="grip" x1="0" x2="1"><stop offset="0" stop-color="#03050f"/><stop offset=".35" stop-color="#2b3a7c"/><stop offset="1" stop-color="#03050f"/></linearGradient>
+      <linearGradient id="gold" x1="0" x2="1"><stop offset="0" stop-color="#8a6416"/><stop offset=".4" stop-color="#f6d77e"/><stop offset=".7" stop-color="#c49431"/><stop offset="1" stop-color="#7a5612"/></linearGradient>
+      <linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#6c747d"/><stop offset=".35" stop-color="#f4f6f8"/><stop offset=".6" stop-color="#b7bfc7"/><stop offset="1" stop-color="#4f565e"/></linearGradient>
+    </defs>
+    <path d="M6 24 Q6 4 22 4 Q38 4 38 24 L38 150 L6 150 Z" fill="url(#lacquer)"/>
+    <rect x="12" y="14" width="3" height="128" rx="1.5" fill="#fff" opacity=".28"/>
+    <rect x="18" y="6" width="8" height="10" rx="3" fill="url(#gold)"/>
+    <rect x="19.5" y="12" width="5" height="104" rx="2.5" fill="url(#gold)"/>
+    <circle cx="22" cy="118" r="4.6" fill="url(#gold)"/>
+    <rect x="5.5" y="148" width="33" height="10" rx="1.5" fill="url(#gold)"/>
+    <path d="M8 158 L36 158 L33 222 L11 222 Z" fill="url(#grip)"/>
+    <path d="M11 222 L33 222 L28 262 L23.2 298.5 L22 300 L20.8 298.5 L16 262 Z" fill="url(#steel)" stroke="#59616a" stroke-width=".5"/>
+    <path d="M14 236 Q22 231 30 236" fill="none" stroke="#7b838c" stroke-width=".6"/>
+    <circle cx="22" cy="252" r="2.3" fill="#2b2f35"/>
+    <path d="M22 254.5 L22 299.6" stroke="#2b2f35" stroke-width=".8"/>
+  </svg>
+</div>
+
+<script>
+/* ===================== MY CONTENT (edit here) ===================== */
+const ME = {
+  name: 'Harshith Vinesh',                                          // the pen writes "hi, i'm Harshith Vinesh"
+  first: 'Harshith',
+  role: 'web developer and designer',
+  headline: 'I make websites you want to *touch*.',                 // PLACEHOLDER: prompt default headline, *word* = italic
+  subline: 'Web developer and designer from Hanamkonda. I make websites that look good and automations that quietly do the boring work, so small businesses get their evenings back.',
+  aboutHeading: 'Part designer, part builder, fully caffeinated.',  // PLACEHOLDER: prompt default
+  about: "I'm a 3rd-year B.Tech student in Hanamkonda who designs and builds for real businesses between classes, together with my friend Pranit. Most of my work is websites and WhatsApp automations that save owners hours every week, and I built my own finance app, Know Your Money, just to see if I could. The long-term plan is my own Jarvis.",
+  email: 'harshithshiva28@gmail.com',
+  instagram: { label: '@harshaag_25', url: 'https://instagram.com/harshaag_25' },
+}
+const SKILLS = ['Web design', 'React websites', 'WhatsApp automations', 'n8n workflows', 'AI agents with Claude', 'Online stores', 'Meta ads']
+const STEPS = [ // PLACEHOLDER: prompt default process
+  { title: 'Talk', line: 'We chat about your business and the one thing that would help most.', icon: 'talk' },
+  { title: 'Sketch', line: 'I sketch the pages and flows so you see it before it is built.', icon: 'sketch' },
+  { title: 'Build', line: 'I build it, with updates on WhatsApp as it comes together.', icon: 'build' },
+  { title: 'Launch', line: 'We put it live, and I stay a message away after.', icon: 'launch' },
+]
+const WORK = [
+  { id: 'refill', name: 'WhatsApp Refill Reminder', link: 'https://github.com/harshithvinesh/automations/tree/main/whatsapp-refill-reminder-n8n', line: 'An n8n automation that reminds patients on WhatsApp before their medicine runs out. The pharmacist approves orders in a Google Sheet. Also built in Python.', image: 'assets/work/refill.jpg', demo: false },
+  { id: 'kym', name: 'Know Your Money', link: 'none', line: 'My own finance app: it reads my bank texts and statements, sorts the spending, and draws the charts in ink.', image: 'assets/work/kym.jpg', demo: false }, // PLACEHOLDER: add a live link
+  // earlier projects (kept, Dec 16)
+  { id: 'lwl', name: 'Loaded with Love', link: 'none', line: 'An online gift shop for a home business, with a full store and orders.', image: 'assets/work/lwl.jpg', demo: false },
+  { id: 'kettle', name: 'Kettle Lane Café', link: 'https://kettle-lane-demo.vercel.app', line: 'A café site with the menu, table booking on WhatsApp and scan-to-order.', image: 'assets/work/kettle.jpg', demo: false },
+  { id: 'banyan', name: 'Banyan Strength', link: 'none', line: 'A gym site with a WhatsApp renewal-reminder automation behind it.', image: 'assets/work/banyan.jpg', demo: false },
+  { id: 'lotus', name: 'Little Lotus', link: 'none', line: 'A play school site: programmes, a day at school and admissions.', image: 'assets/work/lotus.jpg', demo: false },
+]
+// my ink: deep teal first, then the dip cycle: blue-black → cobalt → tomato
+const INKS = ['#0f4c5c', '#1b2560', '#2343c4', '#ff5a36']
+/* ================================================================ */
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const coarse = matchMedia('(pointer: coarse)').matches
+const $ = (s) => document.querySelector(s)
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c])
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v))
+const lerp = (a, b, t) => a + (b - a) * t
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
+let inkIdx = 0
+try { inkIdx = Math.max(0, INKS.indexOf(localStorage.getItem('ink-colour'))) } catch (e) {}
+let INK = INKS[inkIdx]
+const setInk = (c) => { INK = c; document.documentElement.style.setProperty('--ink', c); document.querySelectorAll('.ink-fill').forEach((e) => e.setAttribute('fill', c)) }
+setInk(INK)
+
+/* ---------- fill the page from the content above ---------- */
+const name = ME.name, first = ME.first
+$('#logo').textContent = name.toLowerCase()
+document.title = `${name} · portfolio`
+$('#headline').innerHTML = esc(ME.headline).replace(/\*(.+?)\*/g, '<em>$1</em>')
+$('#subline').textContent = ME.subline
+$('#about-h').textContent = ME.aboutHeading
+$('#about-text').textContent = ME.about
+$('#skills').innerHTML = SKILLS.map((s) => `<li>${esc(s)}</li>`).join('')
+$('#hint').textContent = coarse ? 'scroll down. the pen keeps writing ✎' : 'psst… draw anywhere up here, then scroll. the pen keeps going ✎'
+$('#steps').innerHTML = STEPS.map((s, i) => `<div class="step"><div class="num">${i + 1}</div><div><h3 class="writes">${esc(s.title)}</h3><p class="reveal">${esc(s.line)}</p></div><div class="icon" data-icon="${s.icon}"></div></div>`).join('')
+const tilts = [-1.6, 1.2, -0.6]
+$('#cards').innerHTML = WORK.map((w, i) => {
+  const tag = w.link && w.link !== 'none' ? 'a' : 'div'
+  return `<${tag} class="card" style="--r:${tilts[i % 3]}deg" ${tag === 'a' ? `href="${esc(w.link)}" target="_blank" rel="noopener"` : ''}>
+    ${w.demo ? '<span class="tag">DEMO</span>' : ''}<img src="${esc(w.image)}" alt="${esc(w.name)}" loading="lazy" width="480" height="300">
+    <h3>${esc(w.name)}</h3><p>${esc(w.line)}</p></${tag}>`
+}).join('')
+const say = $('#say'); say.textContent = `say hi to ${first} ↗`; say.href = `mailto:${ME.email}?subject=${encodeURIComponent(`Hi ${first} 👋`)}`
+$('#ig').textContent = ME.instagram.label; $('#ig').href = ME.instagram.url
+$('#mail').textContent = ME.email; $('#mail').href = `mailto:${ME.email}`
+$('#foot-left').textContent = `© ${name} · written by hand, built with Claude Code`
+$('#hi').textContent = `hi, i'm ${name}`
+
+// split every written heading into words → characters
+function split(el) {
+  const words = el.textContent.trim().split(/\s+/)
+  el.innerHTML = words.map((w) => `<span class="word">${[...w].map((c) => `<span class="ch">${esc(c)}</span>`).join('')}</span>`).join(' ')
+}
+document.querySelectorAll('.writes').forEach(split)
+
+/* ---------- geometry helpers ---------- */
+const docPt = (r, x, y) => ({ x: r.left + scrollX + x, y: r.top + scrollY + y })
+function catmull(pts, step = 1) {
+  const out = []
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2
+    const n = Math.max(2, Math.ceil(Math.hypot(p2.x - p1.x, p2.y - p1.y) / step))
+    for (let k = 0; k < n; k++) {
+      const t = k / n, t2 = t * t, t3 = t2 * t
+      out.push({
+        x: 0.5 * (2 * p1.x + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
+        y: 0.5 * (2 * p1.y + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3),
+      })
+    }
+  }
+  out.push(pts[pts.length - 1])
+  return out
+}
+// Catmull-Rom through points as an SVG path (cubic beziers)
+function crPath(pts) {
+  let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2
+    const c1 = { x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6 }, c2 = { x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6 }
+    d += ` C ${c1.x.toFixed(1)} ${c1.y.toFixed(1)} ${c2.x.toFixed(1)} ${c2.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`
+  }
+  return d
+}
+const parsePts = (s) => s.trim().split(/\s+/).map((p) => { const [x, y] = p.split(',').map(Number); return { x, y } })
+
+/* ---------- 05 the hero word "portfolio": one joined-up stroke with an italic nib ---------- */
+const WORD = {
+  main: parsePts(`14,212 40,190 62,140 72,116 69,170 64,232 59,284 66,236 71,176 76,146 96,122 122,119 137,142 131,176 107,197 80,192 98,202 130,200 160,178 180,126 160,121 148,150 154,189 178,203 202,189 208,152 196,124 181,122 195,131 222,124 240,106 246,126 263,117 268,146 266,200 284,196 302,166 316,96 322,44 316,108 313,170 319,198 340,202 358,182 376,128 394,62 392,38 378,42 371,84 369,152 366,222 360,282 374,270 381,236 386,206 404,199 426,182 446,124 426,122 414,150 419,189 442,203 465,189 470,152 459,124 445,122 459,131 486,124 506,96 526,56 528,36 515,36 505,66 502,126 502,182 510,200 530,200 548,180 560,148 566,120 564,162 566,196 584,203 604,186 622,124 602,121 590,150 595,189 618,203 641,189 646,152 635,124 621,122 636,130 668,124 700,112`),
+  cross: parsePts('296,96 318,92 343,90'),
+  dot: parsePts('563,85 566,90 569,95'),
+  swoosh: parsePts('700,112 726,140 724,180 706,224 640,248 480,258 300,256 150,250 70,244'),
+}
+function strokeOf(pts, nib, blobs) {
+  const s = catmull(pts, 0.9)
+  let cost = 0, prevA = null
+  s[0].c = 0
+  for (let i = 1; i < s.length; i++) {
+    const dx = s[i].x - s[i - 1].x, dy = s[i].y - s[i - 1].y, l = Math.hypot(dx, dy), a = Math.atan2(dy, dx)
+    let turn = 0
+    if (prevA !== null) { turn = Math.abs(a - prevA); if (turn > Math.PI) turn = 2 * Math.PI - turn }
+    prevA = a; cost += l * (1 + turn * 9); s[i].c = cost
+  }
+  return { s, total: cost, nib, blobs, drawn: 0, color: null, done: false }
+}
+const strokes = { main: strokeOf(WORD.main, 13, true), cross: strokeOf(WORD.cross, 13, true), dot: strokeOf(WORD.dot, 7, false), swoosh: strokeOf(WORD.swoosh, 5, true) }
+const wordCv = $('#word'), wctx = wordCv.getContext('2d')
+let wScale = 1
+const NIB = { x: Math.cos(-Math.PI / 4), y: Math.sin(-Math.PI / 4) }
+function nibSeg(ctx, a, b, nib, color, thin) {
+  const nx = NIB.x * nib / 2, ny = NIB.y * nib / 2
+  ctx.fillStyle = color; ctx.strokeStyle = color
+  ctx.beginPath(); ctx.moveTo(a.x + nx, a.y + ny); ctx.lineTo(b.x + nx, b.y + ny); ctx.lineTo(b.x - nx, b.y - ny); ctx.lineTo(a.x - nx, a.y - ny); ctx.closePath(); ctx.fill()
+  ctx.lineWidth = thin; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke()
+}
+function blob(ctx, p, r, color) { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 6.283); ctx.fill() }
+// draw a stroke up to a fraction of its time cost; returns the point where the nib is
+function drawStroke(st, frac) {
+  if (!st.color) st.color = INK
+  const want = frac * st.total
+  let i = st.drawn
+  if (i === 0 && frac > 0 && st.blobs) blob(wctx, st.s[0], 0.32 * st.nib, st.color)
+  while (i < st.s.length - 1 && st.s[i + 1].c <= want) { nibSeg(wctx, st.s[i], st.s[i + 1], st.nib, st.color, 1.6); i++ }
+  st.drawn = i
+  if (frac >= 1 && !st.done) { st.done = true; if (st.blobs) blob(wctx, st.s[st.s.length - 1], 0.2 * st.nib, st.color) }
+  return st.s[i]
+}
+function sizeWord() {
+  const r = wordCv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1)
+  wScale = r.width / 760
+  wordCv.width = Math.round(r.width * dpr); wordCv.height = Math.round(r.height * dpr)
+  wctx.setTransform(dpr * wScale, 0, 0, dpr * wScale, 0, 0)
+  // redraw whatever was already written (each stroke keeps its own ink)
+  Object.values(strokes).forEach((st) => {
+    const upto = st.drawn, wasDone = st.done
+    st.drawn = 0; st.done = false
+    if (upto > 0 || wasDone) drawStroke(st, wasDone ? 1 : st.s[upto].c / st.total)
+  })
+}
+const wordPt = (p) => docPt(wordCv.getBoundingClientRect(), p.x * wScale, p.y * wScale)
+
+/* ---------- lines of a written element (for the "write" pieces) ---------- */
+function linesOf(el) {
+  const out = []
+  el.querySelectorAll('.ch').forEach((ch) => {
+    const r = ch.getBoundingClientRect(), top = r.top + scrollY
+    let line = out.find((l) => Math.abs(l.top - top) < r.height * 0.5)
+    if (!line) { line = { top, bottom: top + r.height, left: Infinity, right: -Infinity, chars: [] }; out.push(line) }
+    line.left = Math.min(line.left, r.left + scrollX); line.right = Math.max(line.right, r.right + scrollX)
+    line.chars.push({ el: ch, cx: r.left + scrollX + r.width / 2 })
+  })
+  out.forEach((l) => { l.h = l.bottom - l.top; l.mid = l.top + l.h * 0.55 })
+  return out
+}
+function writePoint(line, d) {
+  const r = 0.13 * line.h, th = d / (1.15 * r)
+  return { x: line.left + d - 0.45 * r * Math.sin(th), y: line.mid + r * Math.cos(th) - 0.3 * r }
+}
+
+/* ---------- the pen ---------- */
+const penEl = $('#pen'), penSvg = penEl.querySelector('svg')
+const pen = { x: innerWidth + 120, y: 200, tx: innerWidth + 120, ty: 200, lift: 1, liftT: 1, tilt: 0, rot: 32 }
+function sizePen() {
+  const len = innerWidth < 600 ? 150 : innerWidth < 1100 ? 190 : 240, s = len / 300
+  Object.assign(penSvg.style, { width: 44 * s + 'px', height: 300 * s + 'px', left: -22 * s + 'px', top: -300 * s + 'px' })
+}
+function renderPen() {
+  const px = pen.x
+  pen.x = lerp(pen.x, pen.tx, 0.55); pen.y = lerp(pen.y, pen.ty, 0.55)
+  const vx = pen.x - px
+  pen.tilt = lerp(pen.tilt, clamp(vx * 0.5, -9, 9), 0.2)
+  pen.lift = lerp(pen.lift, pen.liftT, 0.18)
+  const L = ease(clamp(pen.lift))
+  penEl.style.transform = `translate(${pen.x}px, ${pen.y - 12 * L}px) rotate(${32 + pen.tilt}deg)`
+  penSvg.style.filter = `drop-shadow(${lerp(1.5, 9, L)}px ${lerp(2, 16, L)}px ${lerp(1.5, 9, L)}px rgba(20,16,8,${lerp(0.42, 0.18, L)}))`
+}
+
+/* ---------- 07 the ink layer and its pieces ---------- */
+const NS = 'http://www.w3.org/2000/svg'
+const inkSvg = $('#ink')
+let pieces = [], virtEnd = 0, cur = -1, colours = []
+const ICONS = {
+  talk: ['M20 18 L50 18', 'M20 27 L40 27', 'M8 10 Q8 4 14 4 L56 4 Q62 4 62 10 L62 34 Q62 40 56 40 L28 40 L16 52 L18 40 L14 40 Q8 40 8 34 Z'],
+  sketch: ['M10 50 L14 36 L46 4 L58 16 L26 48 Z', 'M40 10 L52 22', 'M34 57 C44 50 54 60 66 52'],
+  build: ['M10 8 L60 8 L60 42 L10 42 Z', 'M3 50 L67 50', 'M26 18 L18 25 L26 32', 'M44 18 L52 25 L44 32', 'M38 16 L32 34'],
+  launch: ['M35 4 C48 14 50 30 44 42 L26 42 C20 30 22 14 35 4 Z', 'M40 22 A5 5 0 1 1 30 22 A5 5 0 1 1 40 22', 'M26 34 L16 44 L26 44', 'M44 34 L54 44 L44 44', 'M30 48 L28 56', 'M35 48 L35 58', 'M40 48 L42 56'],
+}
+function inkPiece(d, { tx = 0, ty = 0, s = 1, width = 2.6, onP } = {}) {
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('transform', `translate(${tx} ${ty}) scale(${s})`)
+  const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.style.strokeWidth = width / s
+  g.appendChild(p); inkSvg.appendChild(g)
+  const L = p.getTotalLength()
+  p.style.strokeDasharray = `${L} ${L + 2}`; p.style.strokeDashoffset = L
+  const at = (q) => { const pt = p.getPointAtLength(L * q); return { x: tx + s * pt.x, y: ty + s * pt.y } }
+  return { kind: 'ink', path: p, L, len: L * s, start: at(0), end: at(1), point: at, p: -1, onP,
+    apply(q) { p.style.strokeDashoffset = L * (1 - q) } }
+}
+function writePiece(line, onP) {
+  const len = line.right - line.left
+  return { kind: 'write', line, len, start: writePoint(line, 0), end: writePoint(line, len), point: (q) => writePoint(line, q * len), p: -1, onP,
+    apply(q) { const x = line.left + q * len; line.chars.forEach((c) => c.el.classList.toggle('on', q > 0 && c.cx <= x + 0.5)) },
+    paint(c) { line.chars.forEach((ch) => (ch.el.style.color = c)) } }
+}
+function movePiece(a, b) {
+  const len = Math.hypot(b.x - a.x, b.y - a.y)
+  return { kind: 'move', len, start: a, end: b, p: -1, point: (q) => { const e = ease(q); return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e) - Math.sin(Math.PI * q) * Math.min(28, len * 0.3) } }, apply() {} }
+}
+let rnd = 7
+const rand = () => ((rnd = (rnd * 16807) % 2147483647) / 2147483647)
+function threadPts(a, b) {
+  const pts = [a], dist = Math.hypot(b.x - a.x, b.y - a.y), n = Math.max(2, Math.round(dist / 230))
+  const loopAt = dist > 520 ? Math.floor(n / 2) : -1
+  for (let i = 1; i < n; i++) {
+    const t = i / n, base = { x: lerp(a.x, b.x - 70, t), y: lerp(a.y, b.y, t) }
+    const sway = (i % 2 ? 1 : -1) * (30 + rand() * 40)
+    const m = { x: clamp(base.x + sway, 50, document.documentElement.clientWidth - 50), y: base.y }
+    pts.push(m)
+    if (i === loopAt) { const r = 20; pts.push({ x: m.x + r, y: m.y + r * 0.9 }, { x: m.x, y: m.y + r * 1.8 }, { x: m.x - r, y: m.y + r * 0.9 }, { x: m.x + 4, y: m.y + 6 }, { x: m.x + 10, y: m.y + r * 2.6 }) }
+  }
+  pts.push({ x: b.x - Math.min(60, Math.max(0, b.x - 22)), y: b.y + 4 }, b)
+  return pts
+}
+function wobblyLoop(cx, cy, rx, ry, turns = 1.12) {
+  const pts = [], n = 64, start = -2.2, ph = rand() * 6
+  for (let i = 0; i <= n; i++) {
+    const a = start + (i / n) * turns * 2 * Math.PI, w = 1 + 0.04 * Math.sin(3 * a + ph)
+    pts.push({ x: cx + Math.cos(a) * rx * w, y: cy + Math.sin(a) * ry * w })
+  }
+  return 'M ' + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')
+}
+const rectOf = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, cx: r.left + scrollX + r.width / 2, cy: r.top + scrollY + r.height / 2 } }
+
+function build() {
+  inkSvg.innerHTML = ''
+  const W = document.documentElement.clientWidth, H = document.documentElement.scrollHeight
+  inkSvg.setAttribute('width', W); inkSvg.setAttribute('height', H); inkSvg.setAttribute('viewBox', `0 0 ${W} ${H}`)
+  rnd = 7
+  const list = []
+  let at = wordPt(WORD.swoosh[WORD.swoosh.length - 1])
+  const push = (pc) => { if (Math.hypot(pc.start.x - at.x, pc.start.y - at.y) > 4) list.push(movePiece(at, pc.start)); list.push(pc); at = pc.end }
+  const thread = (to) => push(inkPiece(crPath(threadPts(at, to))))
+  const writeEl = (el, onP) => { linesOf(el).forEach((ln, i, arr) => push(writePiece(ln, i === arr.length - 1 ? onP : i === 0 && onP ? (q) => onP(q * 0.5) : null))) }
+  const reveal = (els, from = 0.35) => (q) => els.forEach((e) => e.classList.toggle('in', q >= from))
+  const headStart = (el) => { const l = linesOf(el)[0]; return { x: writePoint(l, 0).x - 6, y: writePoint(l, 0).y } }
+
+  // About
+  const about = $('#about'), aboutH = $('#about-h')
+  thread(headStart(aboutH))
+  writeEl(aboutH, reveal([...about.querySelectorAll('.reveal')], 0.2))
+  // Process
+  const proc = $('#process'), procH = $('#process-h')
+  thread(headStart(procH))
+  writeEl(procH, reveal([proc.querySelector('.kicker')], 0.1))
+  proc.querySelectorAll('.step').forEach((st) => {
+    const num = rectOf(st.querySelector('.num'))
+    thread({ x: num.cx - num.w * 0.55, y: num.cy - num.h * 0.1 })
+    push(inkPiece(wobblyLoop(num.cx, num.cy, num.w * 0.55, num.h * 0.5)))
+    const h3 = st.querySelector('h3'), line = st.querySelector('p')
+    writeEl(h3, reveal([line], 0.6))
+    const box = rectOf(st.querySelector('.icon')), s = Math.min(box.w / 70, box.h / 60) * 0.92
+    const tx = box.x + (box.w - 70 * s) / 2, ty = box.y + (box.h - 60 * s) / 2
+    ICONS[st.querySelector('.icon').dataset.icon].forEach((d) => push(inkPiece(d, { tx, ty, s })))
+  })
+  // Work
+  const work = $('#work'), workH = $('#work-h')
+  thread(headStart(workH))
+  writeEl(workH, reveal([work.querySelector('.kicker')], 0.1))
+  const wl = linesOf(workH).at(-1)
+  push(inkPiece(crPath([{ x: wl.left, y: wl.bottom + 4 }, { x: lerp(wl.left, wl.right, 0.35), y: wl.bottom + 9 }, { x: lerp(wl.left, wl.right, 0.7), y: wl.bottom + 3 }, { x: wl.right + 8, y: wl.bottom + 7 }])))
+  work.querySelectorAll('.card').forEach((card) => {
+    const r = rectOf(card), x = r.x + r.w - 6, y = r.y - 22
+    push(inkPiece(`M ${x - 16} ${y + 2} Q ${x - 10} ${y + 6} ${x - 6} ${y + 12} Q ${x + 2} ${y - 4} ${x + 16} ${y - 14}`, { onP: (q) => card.classList.toggle('in', q >= 0.4) }))
+  })
+  // Contact
+  const con = $('#contact'), conH = $('#contact-h')
+  thread(headStart(conH))
+  writeEl(conH, reveal([...con.querySelectorAll('.reveal')], 0.35))
+  const btn = rectOf($('#say')), cl = linesOf(conH).at(-1), from = { x: cl.right + 14, y: cl.mid }
+  const tip = { x: btn.x + btn.w + 20, y: btn.cy - 4 }
+  push(inkPiece(crPath([from, { x: from.x + 40, y: lerp(from.y, tip.y, 0.4) }, { x: tip.x + 46, y: tip.y - 10 }, tip])))
+  push(inkPiece(`M ${tip.x + 12} ${tip.y - 12} L ${tip.x} ${tip.y} L ${tip.x + 15} ${tip.y + 6}`))
+  push(inkPiece(wobblyLoop(btn.cx, btn.cy, btn.w * 0.62, btn.h * 0.95)))
+  const hx = btn.x - 44, hy = btn.cy - 4, k = 0.9
+  push(inkPiece(`M ${hx} ${hy + 14 * k} C ${hx - 22 * k} ${hy} ${hx - 14 * k} ${hy - 16 * k} ${hx} ${hy - 6 * k} C ${hx + 14 * k} ${hy - 16 * k} ${hx + 22 * k} ${hy} ${hx} ${hy + 14 * k} Z`))
+  const sealEl = $('#seal'), conR = rectOf(con)
+  sealEl.style.left = hx - conR.x - 110 + 'px'; sealEl.style.top = hy - conR.y - 40 + 'px'
+  list.push({ kind: 'seal', len: 10, start: at, end: at, p: -1, point: () => at, apply(q) { sealEl.classList.toggle('on', q >= 1) } })
+
+  // scroll budgets laid end to end on a virtual line
+  let end = 0
+  list.forEach((pc, i) => {
+    const dy = pc.end.y - pc.start.y
+    pc.budget = pc.kind === 'move' ? Math.min(12, pc.len * 0.06)
+      : pc.kind === 'write' ? pc.len * 0.17
+      : pc.kind === 'seal' ? 10
+      : dy > pc.len * 0.6 ? dy * 0.72 + 10 : pc.len * 0.08 + Math.max(0, dy) * 0.6
+    pc.budget = Math.max(pc.budget, 1)
+    pc.v0 = Math.max(end, pc.start.y - 60)
+    // keep the pen near the reading line: a piece may not finish far behind its own position
+    // (writing and icons get squeezed) or far ahead of it (long threads get slowed)
+    const H = innerHeight
+    let v1 = pc.v0 + pc.budget
+    v1 = Math.min(v1, Math.max(pc.v0 + 2, pc.end.y + 0.2 * H))
+    v1 = Math.max(v1, pc.end.y - 0.14 * H, pc.v0 + 1)
+    pc.v1 = v1; pc.budget = v1 - pc.v0; end = v1
+    if (colours[i]) pc.colour = colours[i]
+  })
+  pieces = list; virtEnd = end
+  pieces.forEach((pc) => { pc.p = -1 })
+}
+function paintPiece(pc, i) {
+  if (!pc.colour) { pc.colour = INK; colours[i] = INK }
+  if (pc.path) pc.path.style.stroke = pc.colour
+  if (pc.paint) pc.paint(pc.colour)
+}
+function targetV() {
+  if (scrollY < 2) return -1
+  const max = document.documentElement.scrollHeight - innerHeight
+  const tail = virtEnd - (max - 20 - scrollY) * 2.5
+  return clamp(Math.max(scrollY + innerHeight * 0.62, tail), -1, virtEnd + 1)
+}
+let active = null, lastDone = null
+function updatePieces(v) {
+  active = null; lastDone = null
+  pieces.forEach((pc, i) => {
+    const q = clamp((v - pc.v0) / pc.budget)
+    if (q !== pc.p) {
+      if (q > 0 && pc.p <= 0) paintPiece(pc, i)
+      if (q === 0 && pc.p > 0 && i >= 0) { pc.colour = null; colours[i] = null }
+      pc.p = q; pc.apply(q); if (pc.onP) pc.onP(q)
+    }
+    if (q > 0 && q < 1) active = pc
+    else if (q >= 1) lastDone = pc
+  })
+}
+
+/* ---------- hero drawing (08) ---------- */
+const hero = $('#hero'), doodle = hero.querySelector('.doodle'), dctx = doodle.getContext('2d')
+let doodles = [], drawing = null, hover = null
+function sizeDoodle() {
+  const dpr = Math.min(2, devicePixelRatio || 1), r = hero.getBoundingClientRect()
+  doodle.width = r.width * dpr; doodle.height = r.height * dpr; doodle.style.width = r.width + 'px'; doodle.style.height = r.height + 'px'
+  dctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  doodles.forEach((d) => { for (let i = 1; i < d.pts.length; i++) nibSeg(dctx, d.pts[i - 1], d.pts[i], 8, d.c, 1.4) })
+}
+const heroLocal = (e) => { const r = hero.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top } }
+hero.addEventListener('pointerdown', (e) => {
+  if (e.pointerType === 'touch' || reduce || !introDone || e.target.closest('a, button, .bottle, .stk')) return
+  drawing = { pts: [heroLocal(e)], c: INK }; doodles.push(drawing); try { hero.setPointerCapture(e.pointerId) } catch (err) {} e.preventDefault()
+})
+hero.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') return
+  hover = { x: e.clientX + scrollX, y: e.clientY + scrollY }
+  if (!drawing) return
+  const p = heroLocal(e), last = drawing.pts[drawing.pts.length - 1]
+  if (Math.hypot(p.x - last.x, p.y - last.y) < 1.2) return
+  nibSeg(dctx, last, p, 8, drawing.c, 1.4); drawing.pts.push(p); $('#clear').classList.add('on')
+})
+const endDraw = () => (drawing = null)
+hero.addEventListener('pointerup', endDraw); hero.addEventListener('pointercancel', endDraw)
+hero.addEventListener('pointerleave', () => { if (!drawing) hover = null })
+$('#clear').addEventListener('click', () => { doodles = []; dctx.clearRect(0, 0, doodle.width, doodle.height); $('#clear').classList.remove('on') })
+
+/* ---------- 06 the intro, and short pen "scripts" (intro, dip) ---------- */
+let introDone = false, script = null
+function runScript(steps, onEnd) {
+  let i = 0, t0 = performance.now()
+  script = { tick(now) {
+    while (i < steps.length) {
+      const s = steps[i], q = s.dur ? clamp((now - t0) / (s.dur * 1000)) : 1
+      const r = s.run(q) || {}
+      pen.tx = r.x ?? pen.tx; pen.ty = r.y ?? pen.ty; pen.liftT = r.lift ?? pen.liftT
+      if (q < 1) return
+      i++; t0 = now
+    }
+    script = null; onEnd && onEnd()
+  }, finish() { steps.forEach((s) => s.run(1)); script = null; onEnd && onEnd() } }
+}
+function moveStep(getA, getB, dur) {
+  return { dur, run: (q) => { const a = getA(), b = getB(), e = ease(q), len = Math.hypot(b.x - a.x, b.y - a.y); return { x: lerp(a.x, b.x, e), y: lerp(a.y, b.y, e) - Math.sin(Math.PI * q) * Math.min(28, len * 0.35), lift: 1 } } }
+}
+function strokeStep(st, dur) { return { dur, run: (q) => { const p = drawStroke(st, q); return { ...wordPt(p), lift: 0 } } } }
+function showRest() {
+  const els = ['#nav', '#headline', '#subline', '#ctas', '#hint', '#dipnote', '#bottle']
+  els.forEach((s, i) => setTimeout(() => $(s).classList.add('show'), reduce ? 0 : i * 140))
+  document.querySelectorAll('.stk').forEach((el, i) => setTimeout(() => el.classList.add('show'), reduce ? 0 : 500 + i * 120))
+}
+let hiLine
+function startIntro() {
+  hiLine = linesOf($('#hi'))[0]
+  const hiChars = hiLine.chars, hiLen = hiLine.right - hiLine.left
+  const firstPt = (st) => () => wordPt(st.s[0]), lastPt = (st) => () => wordPt(st.s[st.s.length - 1])
+  const steps = [
+    { dur: 0, run: () => { pen.x = pen.tx = document.documentElement.clientWidth + 140; pen.y = pen.ty = hiLine.mid - 120; pen.lift = 1; return {} } },
+    moveStep(() => ({ x: document.documentElement.clientWidth + 140, y: hiLine.mid - 120 }), () => writePoint(hiLine, 0), 0.7),
+    { dur: 1.1, run: (q) => { const x = hiLine.left + q * hiLen; hiChars.forEach((c) => c.el.classList.toggle('on', c.cx <= x + 0.5)); return { ...writePoint(hiLine, q * hiLen), lift: 0 } } },
+    moveStep(() => writePoint(hiLine, hiLen), firstPt(strokes.main), 0.45),
+    strokeStep(strokes.main, 3.3),
+    moveStep(lastPt(strokes.main), firstPt(strokes.cross), 0.25), strokeStep(strokes.cross, 0.35),
+    moveStep(lastPt(strokes.cross), firstPt(strokes.dot), 0.25), strokeStep(strokes.dot, 0.12),
+    moveStep(lastPt(strokes.dot), firstPt(strokes.swoosh), 0.35), strokeStep(strokes.swoosh, 1),
+    { dur: 0.01, run: () => ({ ...wordPt(strokes.swoosh.s.at(-1)), lift: 1 }) },
+  ]
+  runScript(steps, () => { introDone = true; showRest() })
+}
+// scrolling during the intro finishes it instantly
+addEventListener('scroll', () => { if (!introDone && script) script.finish() }, { passive: true })
+
+/* ---------- 09 the ink bottle ---------- */
+const bottle = $('#bottle')
+function mouthPt() {
+  const svg = bottle.querySelector('svg'), m = svg.getScreenCTM(), pt = svg.createSVGPoint(); pt.x = 50; pt.y = 23
+  const p = pt.matrixTransform(m); return { x: p.x + scrollX, y: p.y + scrollY }
+}
+function dip() {
+  if (!introDone || script || reduce) return
+  const home = { x: pen.x, y: pen.y }, above = () => { const m = mouthPt(); return { x: m.x, y: m.y - 40 } }
+  runScript([
+    moveStep(() => home, above, 0.55),
+    { dur: 0.25, run: (q) => { const m = mouthPt(); return { x: m.x, y: lerp(m.y - 40, m.y + 3, ease(q)), lift: 1 - q } } },
+    { dur: 0.35, run: (q) => {
+      if (q > 0 && !dip.changed) {
+        dip.changed = true; inkIdx = (inkIdx + 1) % INKS.length; setInk(INKS[inkIdx])
+        try { localStorage.setItem('ink-colour', INK) } catch (e) {}
+        const rp = bottle.querySelector('.ripple'); rp.setAttribute('opacity', 1)
+        rp.animate([{ rx: 2, ry: 0.8, opacity: 1 }, { rx: 15, ry: 4, opacity: 0 }], { duration: 650 })
+      }
+      const m = mouthPt(); return { x: m.x, y: m.y + 3, lift: 0 }
+    } },
+    { dur: 0.3, run: (q) => { const m = mouthPt(); if (q >= 1 && !dip.dropped) { dip.dropped = true; drop(m.x, m.y - 40) } return { x: m.x, y: lerp(m.y + 3, m.y - 40, ease(q)), lift: q } } },
+    { dur: 0.25, run: () => ({}) },
+    moveStep(above, () => restPoint(), 0.55),
+  ], () => { dip.changed = dip.dropped = false })
+}
+function drop(x, y) { const d = document.createElement('div'); d.className = 'drop'; d.style.left = x - 3.5 + 'px'; d.style.top = y + 'px'; d.style.background = INK; document.body.appendChild(d); setTimeout(() => d.remove(), 800) }
+bottle.addEventListener('click', dip)
+bottle.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); dip() } })
+
+
+/* ---------- stickers: drag them around ---------- */
+const blink = () => { const e = document.querySelector('.bot-eyes'); if (e && !reduce) e.animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(.1)' }, { transform: 'scaleY(1)' }], { duration: 220, transformOrigin: '60px 56px' }) }
+if (!reduce) setInterval(blink, 3800)
+document.querySelectorAll('.stk').forEach((el) => {
+  let start = null
+  el.addEventListener('pointerdown', (e) => {
+    e.preventDefault(); e.stopPropagation()
+    const x = parseFloat(getComputedStyle(el).getPropertyValue('--x')) || 0, y = parseFloat(getComputedStyle(el).getPropertyValue('--y')) || 0
+    start = { px: e.clientX, py: e.clientY, x, y }
+    try { el.setPointerCapture(e.pointerId) } catch (err) {}
+    el.classList.add('drag'); el.parentNode.appendChild(el)
+  })
+  el.addEventListener('pointermove', (e) => {
+    if (!start) return
+    el.style.setProperty('--x', start.x + e.clientX - start.px + 'px'); el.style.setProperty('--y', start.y + e.clientY - start.py + 'px')
+  })
+  el.addEventListener('pointermove', (e) => { if (start && Math.hypot(e.clientX - start.px, e.clientY - start.py) > 5) start.moved = true })
+  const end = (e) => {
+    const wasClick = start && !start.moved && e.type === 'pointerup'
+    start = null; el.classList.remove('drag')
+    if (wasClick && el.classList.contains('polaroid')) togglePhoto()
+  }
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end)
+})
+
+/* ---------- the photo: ink splashes behind it, then it flips over to a note ---------- */
+const photo = document.querySelector('.polaroid'), stickerLayer = document.querySelector('.stickers')
+let photoOpen = false, photoTimers = []
+function inkBlob(cx, cy, w) {
+  let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+  const n = 22, pts = []
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = (i % 2 ? 112 : 135) * (0.82 + rnd() * 0.3); pts.push([165 + Math.cos(a) * r * 1.1, 150 + Math.sin(a) * r * .95]) }
+  let d = `M ${(pts[0][0] + pts[n - 1][0]) / 2} ${(pts[0][1] + pts[n - 1][1]) / 2}`
+  pts.forEach((p, i) => { const nx = pts[(i + 1) % n]; d += ` Q ${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + nx[0]) / 2).toFixed(1)} ${((p[1] + nx[1]) / 2).toFixed(1)}` })
+  let dots = ''
+  for (let i = 0; i < 9; i++) { const a = rnd() * Math.PI * 2, r = 150 + rnd() * 30; dots += `<circle cx="${(165 + Math.cos(a) * r * 1.05).toFixed(1)}" cy="${(150 + Math.sin(a) * r * .9).toFixed(1)}" r="${(3 + rnd() * 6).toFixed(1)}"/>` }
+  const h = w * 300 / 330, svg = document.createElementNS(NS, 'svg')
+  svg.setAttribute('class', 'pol-splash'); svg.setAttribute('viewBox', '0 0 330 300'); svg.setAttribute('aria-hidden', 'true')
+  Object.assign(svg.style, { left: cx - w / 2 + 'px', top: cy - h / 2 + 'px', width: w + 'px', height: h + 'px' })
+  svg.innerHTML = `<g fill="${INK}"><path d="${d}"/>${dots}</g>`
+  stickerLayer.prepend(svg)
+  return svg
+}
+function togglePhoto(force) {
+  const open = force ?? !photoOpen
+  if (open === photoOpen) return
+  photoOpen = open
+  photoTimers.forEach(clearTimeout); photoTimers = []
+  photo.setAttribute('aria-expanded', open); document.body.classList.toggle('photo-open', open)
+  if (!open) {
+    photo.classList.remove('open')
+    document.querySelectorAll('.pol-hi').forEach((e) => e.remove())
+    document.querySelectorAll('.pol-splash').forEach((s) => { const a = s.animate([{ scale: 1 }, { scale: 0 }], { duration: reduce ? 1 : 380, easing: 'ease-in', fill: 'forwards' }); a.onfinish = () => s.remove() })
+    return
+  }
+  // measure where the opened card will sit (open size, no transition), in the sticker layer's coordinates
+  const layer = stickerLayer.getBoundingClientRect()
+  photo.style.transition = 'none'; photo.classList.add('open')
+  const r = photo.getBoundingClientRect()
+  photo.classList.remove('open'); void photo.offsetWidth; photo.style.transition = ''
+  const cx = r.left - layer.left + r.width / 2, cy = r.top - layer.top + r.height * 0.62
+  const w = Math.max(360, r.width * 2.1), hiTop = r.bottom - layer.top + 16
+  const splashAt = () => {
+    const svg = inkBlob(cx, cy, w)
+    svg.animate([{ scale: 0 }, { scale: 1.08, offset: .65 }, { scale: 1 }], { duration: reduce ? 1 : 520, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' })
+    photoTimers.push(setTimeout(() => photo.classList.add('open'), reduce ? 0 : 160))
+    photoTimers.push(setTimeout(() => {
+      const hi = document.createElement('a')
+      hi.className = 'pol-hi'; hi.href = ME.instagram.url; hi.target = '_blank'; hi.rel = 'noopener'
+      hi.textContent = `say hi → ${ME.instagram.label}`
+      Object.assign(hi.style, { left: cx + 'px', top: hiTop + 'px' })
+      stickerLayer.appendChild(hi); requestAnimationFrame(() => hi.classList.add('show'))
+    }, reduce ? 0 : 900))
+  }
+  if (reduce) return splashAt()
+  // a drop of ink falls onto the photo first
+  const drop = document.createElement('div')
+  drop.className = 'ink-drop'; drop.style.background = INK
+  const sx = layer.left + scrollX + cx - 7, sy = layer.top + scrollY + cy
+  Object.assign(drop.style, { left: sx + 'px', top: scrollY - 30 + 'px' })
+  document.body.appendChild(drop)
+  drop.animate([{ translate: '0 0', scale: '1 1' }, { translate: `0 ${sy - scrollY + 30}px`, scale: '.8 1.3' }], { duration: 480, easing: 'cubic-bezier(.5,0,1,.6)', fill: 'forwards' })
+  photoTimers.push(setTimeout(() => { drop.remove(); splashAt() }, 480))
+}
+photo.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); togglePhoto() } })
+addEventListener('keydown', (e) => { if (e.key === 'Escape') togglePhoto(false) })
+document.addEventListener('pointerdown', (e) => { if (photoOpen && !e.target.closest('.polaroid, .pol-hi')) togglePhoto(false) })
+/* ---------- main loop ---------- */
+const restPoint = () => (lastDone ? lastDone.end : wordPt(strokes.swoosh.s.at(-1)))
+const nav = $('#nav')
+function frame(now) {
+  nav.classList.toggle('paper', scrollY > 10)
+  if (introDone) {
+    const t = targetV()
+    cur = lerp(cur, t, 0.22); if (Math.abs(cur - t) < 0.05) cur = t
+    updatePieces(cur)
+  }
+  if (script) script.tick(now)
+  else if (introDone) {
+    if (active) { const p = active.point(active.p); pen.tx = p.x; pen.ty = p.y; pen.liftT = active.kind === 'move' ? 1 : 0 }
+    else if (!lastDone && (drawing || hover) && scrollY < innerHeight) { pen.tx = hover.x; pen.ty = hover.y; pen.liftT = drawing ? 0 : 1 }
+    else { const r = restPoint(); pen.tx = r.x; pen.ty = r.y; pen.liftT = 1 }
+  }
+  renderPen()
+  requestAnimationFrame(frame)
+}
+
+/* ---------- start ---------- */
+let rt
+function relayout() {
+  sizeWord(); sizeDoodle(); sizePen(); build()
+  if (reduce) { updatePieces(Infinity) } else { cur = targetV(); if (introDone) updatePieces(cur) }
+}
+addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 150) })
+;(async () => {
+  try { await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]) } catch (e) {}
+  if (reduce) {
+    document.body.classList.add('static')
+    sizeWord(); Object.values(strokes).forEach((st) => drawStroke(st, 1))
+    introDone = true; showRest(); sizeDoodle(); build(); updatePieces(Infinity)
+    document.querySelectorAll('.card').forEach((c) => c.classList.add('in'))
+    return
+  }
+  sizeWord(); sizeDoodle(); sizePen(); build()
+  if (scrollY > 2) { startIntro(); script.finish() } else startIntro()
+  requestAnimationFrame(frame)
+})()
+</script>
+</body>
+</html>

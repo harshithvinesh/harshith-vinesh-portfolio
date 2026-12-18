@@ -1,0 +1,5 @@
+.env*
+.vercel
+.gitignore
+photo-effects-demo.html
+assets/cartoon-cut.png

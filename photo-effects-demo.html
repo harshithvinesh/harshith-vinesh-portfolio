@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo click effects · demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+:root { --paper: #f6f2e9; --dot: #d8d0bf; --text: #16161a; --muted: #6c675d; --ink: #0f4c5c;
+  --hand: 'Caveat', cursive; --serif: 'Instrument Serif', Georgia, serif; --sans: 'Satoshi', Arial, sans-serif; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #ebe5d8; color: var(--text); font: 16px/1.5 var(--sans); padding: 40px clamp(16px, 4vw, 48px) 80px; }
+h1 { font: 400 clamp(32px, 4vw, 48px)/1.1 var(--serif); }
+h1 em { font-style: italic; }
+.intro { color: var(--muted); margin: 8px 0 30px; max-width: 60ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 22px; }
+.stage { position: relative; height: 470px; border-radius: 18px; overflow: hidden; background-color: var(--paper);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.2px); background-size: 22px 22px; box-shadow: 0 1px 0 rgba(0,0,0,.04), inset 0 0 0 1px rgba(22,22,26,.07); }
+.stage h2 { position: absolute; z-index: 9; left: 18px; top: 12px; font: 700 26px/1.1 var(--hand); color: var(--ink); }
+.stage h2 b { font: 700 14px var(--sans); color: var(--muted); margin-right: 6px; }
+.stage .what { position: absolute; z-index: 9; left: 18px; right: 18px; bottom: 12px; font-size: 13.5px; color: var(--muted); line-height: 1.4; }
+.replay { position: absolute; z-index: 9; right: 12px; top: 12px; font: 600 18px var(--hand); color: var(--muted); background: rgba(255,255,255,.6); border: 0; border-radius: 99px; padding: 2px 12px; cursor: pointer; }
+.replay:hover { color: var(--ink); }
+
+/* the polaroid */
+.pol { position: absolute; z-index: 3; width: 160px; background: #fff; padding: 8px 8px 30px; rotate: -4deg; cursor: pointer;
+  box-shadow: 0 14px 22px -12px rgba(40,30,10,.45), 0 1px 0 rgba(0,0,0,.05); }
+.pol::before { content: ''; position: absolute; left: 50%; top: -10px; width: 64px; height: 18px; translate: -50% 0; rotate: 3deg; background: rgba(232,222,190,.85); }
+.pol img { display: block; width: 100%; height: auto; }
+.pol .cap { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font: 600 17px var(--hand); color: var(--ink); }
+.spot { left: 50%; top: 74px; margin-left: -80px; }
+.dim { position: absolute; inset: 0; z-index: 2; background: rgba(22,22,26,.28); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.on .dim { opacity: 1; }
+.note { position: absolute; z-index: 5; font: 600 21px/1.15 var(--hand); color: var(--ink); opacity: 0; transition: opacity .5s, translate .5s; translate: 0 6px; text-align: center; }
+.note.show { opacity: 1; translate: 0 0; }
+
+/* 1 flip */
+.flipper { position: absolute; z-index: 3; left: 50%; top: 74px; width: 160px; height: 182px; margin-left: -80px; transform-style: preserve-3d; rotate: -4deg; cursor: pointer;
+  transition: transform .9s cubic-bezier(.3,1.25,.5,1), rotate .9s; }
+.flipper .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flipper .pol { position: absolute; inset: 0; rotate: 0deg; }
+.flipper .back { transform: rotateY(180deg); background: #fbf8f0; padding: 10px 12px; font: 600 15.5px/1.25 var(--hand); color: var(--ink); box-shadow: 0 14px 22px -12px rgba(40,30,10,.45); }
+.flipper .back small { display: block; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.on .flipper { transform: translateY(44px) scale(1.42) rotateY(180deg); rotate: 1deg; }
+
+/* 3 cartoon */
+.ph { position: relative; }
+.pol .cut, .pol .hole { position: absolute; left: 57.2%; top: 42.2%; width: 42.2%; aspect-ratio: 380 / 520; border-radius: 6px; }
+.pol .cut { z-index: 2; height: auto; box-shadow: 0 0 0 2.5px #fff; transform-origin: 50% 50%; }
+.cut.lift { filter: drop-shadow(0 10px 10px rgba(40,30,10,.3)); }
+.hole { z-index: 1; background: #efe9dc; outline: 2px dashed rgba(22,22,26,.45); outline-offset: -3px; opacity: 0; transition: opacity .3s .2s; }
+.on .hole { opacity: 1; }
+.bubble { position: absolute; z-index: 6; background: #fff; border: 2.5px solid var(--text); border-radius: 16px; padding: 6px 12px; font: 700 19px/1.15 var(--hand); color: var(--text);
+  opacity: 0; scale: .5; transition: opacity .3s, scale .45s cubic-bezier(.3,1.7,.5,1); }
+.bubble::after { content: ''; position: absolute; left: 22px; bottom: -12px; width: 16px; height: 16px; background: #fff; border-right: 2.5px solid var(--text); border-bottom: 2.5px solid var(--text); rotate: 40deg; }
+.bubble.show { opacity: 1; scale: 1; }
+
+/* 4 spidey */
+.spidey { position: absolute; z-index: 4; width: 104px; right: 22px; top: 230px; rotate: 12deg; filter: drop-shadow(0 8px 8px rgba(40,30,10,.2)); }
+.flash { position: absolute; inset: 0; z-index: 7; background: #fff; opacity: 0; pointer-events: none; }
+.click { position: absolute; z-index: 8; font: 700 30px var(--hand); color: var(--text); }
+
+/* 5 explosion */
+.tsk { position: absolute; z-index: 4; left: 50%; top: 165px; opacity: 0; pointer-events: none; }
+.tsk.word { font: italic 700 19px var(--sans); padding: 4px 10px; border: 2.5px solid var(--text); border-radius: 10px; white-space: nowrap; }
+.tsk.pow { background: #ffd43b; color: #e03131; }
+.tsk.sugoi { background: #fff; color: var(--text); }
+.tsk.star { font: 30px var(--sans); color: #ffd43b; -webkit-text-stroke: 1.5px var(--text); }
+.tsk img { display: block; filter: drop-shadow(0 6px 6px rgba(40,30,10,.2)); }
+
+/* 6 pen */
+.bio { position: absolute; z-index: 4; left: 0; right: 0; top: 300px; text-align: center; font: 700 27px/1.25 var(--hand); color: var(--ink); }
+.bio .ch { opacity: 0; transition: opacity .15s; }
+.bio .ch.on { opacity: 1; }
+.pen { position: absolute; left: 0; top: 0; z-index: 8; pointer-events: none; transform-origin: 0 0; }
+.pen svg { position: absolute; left: -11px; top: -150px; width: 22px; height: 150px; overflow: visible; filter: drop-shadow(3px 6px 4px rgba(20,16,8,.3)); }
+.ink { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: visible; }
+.ink path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+
+/* 7 splash */
+.drop { position: absolute; z-index: 6; width: 14px; height: 18px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--ink); }
+.splash { position: absolute; z-index: 1; left: 50%; top: 150px; width: 330px; height: 300px; margin-left: -165px; overflow: visible; transform-origin: 50% 50%; scale: 0; }
+.splash-text { position: absolute; z-index: 5; left: 0; right: 0; top: 296px; text-align: center; font: 700 26px/1.2 var(--hand); color: #fff; opacity: 0; transition: opacity .5s; }
+.splash-text.show { opacity: 1; }
+
+/* 8 combo: no instant flip; flips only once the ink has landed */
+.combo.on .flipper { transform: none; rotate: -4deg; }
+.combo.flipped .flipper { transform: translateY(-8px) scale(1.16) rotateY(180deg); rotate: 1deg; }
+.combo .splash-text { font-size: 23px; }
+.count { position: absolute; z-index: 9; left: 18px; top: 44px; font: 600 18px var(--hand); color: var(--muted); }
+</style>
+</head>
+<body>
+<h1>Click the photo: <em>9 ways it could open</em></h1>
+<p class="intro">Click your photo in each box to play the effect. Click it again, or ↺, to put it back. Everything here uses your real photo and stickers.</p>
+
+<template id="pen-t"><svg viewBox="0 0 44 300" aria-hidden="true">
+  <defs>
+    <linearGradient id="lq" x1="0" x2="1"><stop offset="0" stop-color="#060a1f"/><stop offset=".33" stop-color="#4659a8"/><stop offset=".5" stop-color="#1b2766"/><stop offset="1" stop-color="#050818"/></linearGradient>
+    <linearGradient id="gd" x1="0" x2="1"><stop offset="0" stop-color="#8a6416"/><stop offset=".4" stop-color="#f6d77e"/><stop offset="1" stop-color="#7a5612"/></linearGradient>
+    <linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#6c747d"/><stop offset=".35" stop-color="#f4f6f8"/><stop offset="1" stop-color="#4f565e"/></linearGradient>
+  </defs>
+  <path d="M6 24 Q6 4 22 4 Q38 4 38 24 L38 150 L6 150 Z" fill="url(#lq)"/>
+  <rect x="19.5" y="12" width="5" height="104" rx="2.5" fill="url(#gd)"/>
+  <rect x="5.5" y="148" width="33" height="10" rx="1.5" fill="url(#gd)"/>
+  <path d="M8 158 L36 158 L33 222 L11 222 Z" fill="#14204f"/>
+  <path d="M11 222 L33 222 L28 262 L23.2 298.5 L22 300 L20.8 298.5 L16 262 Z" fill="url(#st)" stroke="#59616a" stroke-width=".5"/>
+  <circle cx="22" cy="252" r="2.3" fill="#2b2f35"/><path d="M22 254.5 L22 299.6" stroke="#2b2f35" stroke-width=".8"/>
+</svg></template>
+
+<div class="grid">
+
+  <section class="stage" data-fx="flip">
+    <h2><b>1</b>Polaroid flip</h2><button class="replay" type="button">↺</button>
+    <div class="dim"></div>
+    <div class="flipper" data-photo>
+      <div class="face pol"><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+      <div class="face back">that's me<br>(and cartoon me)<br>hanamkonda · dec 2026<small>currently: websites + automations, powered by monster ⚡</small><small>→ @harshaag_25</small></div>
+    </div>
+    <p class="what">Lifts, grows and turns over to show a handwritten note on the back. Calm and classy.</p>
+  </section>
+
+  <section class="stage" data-fx="develop">
+    <h2><b>2</b>Develop from dark</h2><button class="replay" type="button">↺</button>
+    <div class="pol spot" data-photo><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+    <p class="note" style="left:0;right:0;top:300px">fresh out of the camera<br><span style="font-size:17px;color:#6c675d">hanamkonda · dec 2026</span></p>
+    <p class="what">Goes dark and slowly develops back in, like a real instant photo being shaken.</p>
+  </section>
+
+  <section class="stage" data-fx="cartoon">
+    <h2><b>3</b>Cartoon you steps out</h2><button class="replay" type="button">↺</button>
+    <div class="pol" data-photo style="left:34px;top:84px"><div class="ph"><img src="assets/me.jpg" alt="Harshith"><div class="hole"></div><img class="cut" src="assets/cartoon-cut.png" alt=""></div><span class="cap">that's me ✌</span></div>
+    <div class="bubble" style="left:196px;top:56px">hey! need<br>a website? 👋</div>
+    <p class="what">Cartoon you peels out of the photo, grows, waves and says hi. Most fun, and nobody else has it.</p>
+  </section>
+
+  <section class="stage" data-fx="spidey">
+    <h2><b>4</b>Spidey takes the shot</h2><button class="replay" type="button">↺</button>
+    <div class="pol" data-photo style="left:40px;top:84px"><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+    <img class="spidey" src="assets/spidey.png" alt="">
+    <div class="flash"></div>
+    <p class="what">Spider-Man turns, the camera flashes, and your photo pops out bigger. Ties two stickers together.</p>
+  </section>
+
+  <section class="stage" data-fx="boom">
+    <h2><b>5</b>Sticker explosion</h2><button class="replay" type="button">↺</button>
+    <div class="pol spot" data-photo><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+    <div class="tsk" data-to="-118,-62,-14"><img src="assets/monster-cat.png" alt="" width="54"></div>
+    <div class="tsk" data-to="120,-58,12"><img src="assets/spidey.png" alt="" width="74"></div>
+    <div class="tsk word pow" data-to="-122,72,-10">POW!</div>
+    <div class="tsk word sugoi" data-to="124,80,8">SUGOI!</div>
+    <div class="tsk star" data-to="-40,150,0">★</div>
+    <div class="tsk star" data-to="44,156,18">★</div>
+    <p class="what">The photo shakes and all your stickers burst out around it. Loud and playful.</p>
+  </section>
+
+  <section class="stage" data-fx="pen">
+    <h2><b>6</b>Pen scribble</h2><button class="replay" type="button">↺</button>
+    <div class="pol spot" data-photo><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+    <p class="bio">web developer + designer<br>from hanamkonda ✎</p>
+    <p class="what">The site's fountain pen circles your photo and writes a short bio under it. The most on-brand.</p>
+  </section>
+
+  <section class="stage" data-fx="splash">
+    <h2><b>7</b>Ink splash</h2><button class="replay" type="button">↺</button>
+    <div class="pol spot" data-photo><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+    <p class="splash-text">let's build something<br>@harshaag_25 ↗</p>
+    <p class="what">A drop of ink falls, spreads behind your photo, and your contact appears on the ink. Bold.</p>
+  </section>
+
+  <section class="stage combo" data-fx="combo">
+    <h2><b>8</b>Ink splash + flip</h2><button class="replay" type="button">↺</button>
+    <div class="flipper" data-photo>
+      <div class="face pol"><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+      <div class="face back">that's me<br>(and cartoon me)<br>hanamkonda · dec 2026<small>currently: websites + automations, powered by monster ⚡</small></div>
+    </div>
+    <p class="splash-text" style="top:296px">say hi → @harshaag_25</p>
+    <p class="what">1 + 7 mixed: ink lands and splashes behind the photo, then it flips over onto the ink to show the note.</p>
+  </section>
+
+  <section class="stage" data-fx="cycle">
+    <h2><b>9</b>Every click is different</h2><button class="replay" type="button">↺</button>
+    <p class="count">click the photo</p>
+    <div class="pol spot" data-photo><img src="assets/me.jpg" alt="Harshith"><span class="cap">that's me ✌</span></div>
+    <p class="what">Keep clicking: wave → ink splash → sticker burst → camera flash → dizzy spin, then it starts over. ↺ resets the count.</p>
+  </section>
+
+</div>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2)
+const lerp = (a, b, t) => a + (b - a) * t
+const NS = 'http://www.w3.org/2000/svg'
+const later = (st, ms, f) => st._t.push(setTimeout(f, reduce ? 0 : ms))
+const dur = (ms) => (reduce ? 1 : ms)
+const local = (st, el) => { const s = st.getBoundingClientRect(), r = el.getBoundingClientRect(); return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height, cx: r.left - s.left + r.width / 2, cy: r.top - s.top + r.height / 2 } }
+const gen = (st, html) => { const t = document.createElement('div'); t.innerHTML = html.trim(); const el = t.firstElementChild; el.classList.add('gen'); st.appendChild(el); return el }
+
+
+// a drop falls to (tx, ty) and splashes into a ragged ink blob centred there, behind the photo
+function inkSplash(st, tx, ty, done, big = 1) {
+  const drop = gen(st, `<div class="drop" style="left:${tx - 7}px;top:-30px"></div>`)
+  drop.animate([{ translate: '0 0', scale: '1 1' }, { translate: `0 ${ty + 30}px`, scale: '.8 1.3' }], { duration: dur(520), easing: 'cubic-bezier(.5,0,1,.6)', fill: 'forwards' })
+  later(st, 520, () => {
+    drop.remove()
+    let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
+    const n = 22, cx = 165, cy = 150, pts = []
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = (i % 2 ? 112 : 135) * (0.82 + rnd() * 0.3); pts.push([cx + Math.cos(a) * r * 1.1, cy + Math.sin(a) * r * .95]) }
+    let d = `M ${(pts[0][0] + pts[n - 1][0]) / 2} ${(pts[0][1] + pts[n - 1][1]) / 2}`
+    pts.forEach((p, i) => { const nx = pts[(i + 1) % n]; d += ` Q ${p[0].toFixed(1)} ${p[1].toFixed(1)} ${((p[0] + nx[0]) / 2).toFixed(1)} ${((p[1] + nx[1]) / 2).toFixed(1)}` })
+    let dots = ''
+    for (let i = 0; i < 9; i++) { const a = rnd() * Math.PI * 2, r = 150 + rnd() * 30; dots += `<circle cx="${(cx + Math.cos(a) * r * 1.05).toFixed(1)}" cy="${(cy + Math.sin(a) * r * .9).toFixed(1)}" r="${(3 + rnd() * 6).toFixed(1)}"/>` }
+    const sv = gen(st, `<svg class="splash" viewBox="0 0 330 300" style="left:${tx}px;top:${ty - 150}px"><g fill="#0f4c5c"><path d="${d}"/>${dots}</g></svg>`)
+    sv.animate([{ scale: 0 }, { scale: 1.08 * big, offset: .65 }, { scale: big }], { duration: dur(520), easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' })
+    if (done) later(st, 420, done)
+  })
+}
+function burst(st, list, delay = 0) {
+  list.forEach(([html, x, y, r], i) => {
+    const t = gen(st, html)
+    t.animate([
+      { transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 },
+      { offset: .6, transform: `translate(calc(-50% + ${x * 1.18}px), calc(-50% + ${y * 1.18}px)) rotate(${r * 2}deg) scale(1.15)`, opacity: 1 },
+      { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${r}deg) scale(1)`, opacity: 1 },
+    ], { duration: dur(720), delay: reduce ? 0 : delay + i * 70, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' })
+  })
+}
+
+const FX = {
+  flip: { play() {}, reset() {} }, // all CSS: .on rotates the card
+
+  develop: {
+    play(st) {
+      const pol = st.querySelector('.pol'), img = pol.querySelector('img')
+      img.animate([{ filter: 'brightness(.06) sepia(1) contrast(.5)' }, { offset: .3, filter: 'brightness(.25) sepia(1) contrast(.7) blur(1px)' }, { filter: 'none' }], { duration: dur(3400), easing: 'ease-in' })
+      pol.animate([{ rotate: '-4deg' }, { rotate: '5deg', translate: '6px 0' }, { rotate: '-9deg', translate: '-6px 0' }, { rotate: '3deg', translate: '4px 0' }, { rotate: '-4deg' }], { duration: dur(700), iterations: 3 })
+      const s = gen(st, '<p class="note" style="left:auto;right:22px;top:96px;rotate:8deg;font-size:20px">*shake<br>shake*</p>')
+      later(st, 30, () => s.classList.add('show')); later(st, 2100, () => s.classList.remove('show'))
+      later(st, 2700, () => st.querySelector('.note:not(.gen)').classList.add('show'))
+    },
+    reset(st) { st.querySelectorAll('.note').forEach((n) => n.classList.remove('show')) },
+  },
+
+  cartoon: {
+    play(st) {
+      const cut = st.querySelector('.cut')
+      cut.classList.add('lift')
+      cut.animate([
+        { transform: 'none' },
+        { offset: .22, transform: 'translate(2px,-8px) rotate(-12deg) scale(1.1)' },
+        { offset: .7, transform: 'translate(124px,14px) rotate(8deg) scale(1.95)' },
+        { transform: 'translate(118px,20px) rotate(4deg) scale(1.85)' },
+      ], { duration: dur(1500), easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' })
+      later(st, 1500, () => cut.animate({ rotate: ['0deg', '9deg', '-5deg', '9deg', '0deg'] }, { duration: dur(900), iterations: 2 }))
+      later(st, 1450, () => st.querySelector('.bubble').classList.add('show'))
+    },
+    reset(st) { st.querySelector('.cut').classList.remove('lift'); st.querySelector('.bubble').classList.remove('show') },
+  },
+
+  spidey: {
+    play(st) {
+      const sp = st.querySelector('.spidey'), pol = st.querySelector('.pol'), fl = st.querySelector('.flash')
+      sp.animate([{ rotate: '12deg', translate: '0 0' }, { rotate: '-10deg', translate: '-14px -18px' }], { duration: dur(420), easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' })
+      later(st, 520, () => {
+        fl.animate([{ opacity: 0 }, { opacity: .95, offset: .15 }, { opacity: 0 }], { duration: dur(520) })
+        const p = local(st, sp)
+        const c = gen(st, `<div class="click" style="left:${p.x - 6}px;top:${p.y - 44}px">click!</div>`)
+        c.animate([{ scale: .3, opacity: 0, rotate: '-10deg' }, { scale: 1.15, opacity: 1 }, { scale: 1, opacity: 1, rotate: '-6deg' }], { duration: dur(450), easing: 'cubic-bezier(.3,1.6,.5,1)', fill: 'forwards' })
+        const svg = gen(st, `<svg class="ink" viewBox="0 0 ${st.clientWidth} ${st.clientHeight}"><path d="M${p.x - 2} ${p.y + 4} l-16 -10"/><path d="M${p.x - 6} ${p.y + 22} l-20 0"/><path d="M${p.x - 2} ${p.y + 40} l-16 10"/></svg>`)
+        svg.querySelectorAll('path').forEach((q) => { q.style.stroke = '#16161a'; q.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur(200), fill: 'forwards' }) })
+        pol.animate([{ scale: 1, translate: '0 0', rotate: '-4deg' }, { scale: 1.42, translate: '30px 44px', rotate: '2deg', offset: .7 }, { scale: 1.34, translate: '28px 40px', rotate: '1deg' }], { duration: dur(650), easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' })
+      })
+    },
+    reset() {},
+  },
+
+  boom: {
+    play(st) {
+      const pol = st.querySelector('.pol')
+      pol.animate([{ translate: '0 0' }, { translate: '-5px 2px' }, { translate: '5px -2px' }, { translate: '-4px -1px' }, { translate: '0 0' }], { duration: dur(320), iterations: 2 })
+      st.querySelectorAll('.tsk').forEach((t, i) => {
+        const [x, y, r] = t.dataset.to.split(',').map(Number)
+        t.animate([
+          { transform: 'translate(-50%,-50%) scale(.2)', opacity: 0 },
+          { offset: .6, transform: `translate(calc(-50% + ${x * 1.18}px), calc(-50% + ${y * 1.18}px)) rotate(${r * 2}deg) scale(1.15)`, opacity: 1 },
+          { transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px)) rotate(${r}deg) scale(1)`, opacity: 1 },
+        ], { duration: dur(720), delay: reduce ? 0 : 560 + i * 70, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'forwards' })
+      })
+    },
+    reset() {},
+  },
+
+  pen: {
+    setup(st) {
+      const bio = st.querySelector('.bio')
+      if (!bio.dataset.split) {
+        bio.innerHTML = bio.innerHTML.split('<br>').map((line) => [...line].map((c) => `<span class="ch">${c === ' ' ? '&nbsp;' : c}</span>`).join('')).join('<br>')
+        bio.dataset.split = 1
+      }
+    },
+    play(st) {
+      this.setup(st)
+      const pol = local(st, st.querySelector('.pol'))
+      const rx = pol.w / 2 + 22, ry = pol.h / 2 + 18, pts = []
+      for (let i = 0; i <= 70; i++) { const a = -2.3 + (i / 70) * 1.12 * 2 * Math.PI, w = 1 + 0.04 * Math.sin(3 * a + 1); pts.push(`${(pol.cx + Math.cos(a) * rx * w).toFixed(1)} ${(pol.cy + Math.sin(a) * ry * w).toFixed(1)}`) }
+      const svg = gen(st, `<svg class="ink" viewBox="0 0 ${st.clientWidth} ${st.clientHeight}"><path d="M ${pts.join(' L ')}"/></svg>`)
+      const path = svg.querySelector('path'), L = path.getTotalLength()
+      path.style.strokeDasharray = `${L} ${L + 2}`; path.style.strokeDashoffset = L
+      const pen = gen(st, '<div class="pen"></div>'); pen.appendChild(document.getElementById('pen-t').content.cloneNode(true))
+      const chars = [...st.querySelectorAll('.bio .ch')].map((el) => ({ el, ...local(st, el) }))
+      const lines = []
+      chars.forEach((c) => { let l = lines.find((l) => Math.abs(l.y - c.y) < 8); if (!l) lines.push((l = { y: c.y, h: c.h, left: c.x, right: c.x + c.w, chars: [] })); l.left = Math.min(l.left, c.x); l.right = Math.max(l.right, c.x + c.w); l.chars.push(c) })
+      const P = (q) => path.getPointAtLength(L * q)
+      const steps = [{ d: 1500, f: (q) => { path.style.strokeDashoffset = L * (1 - q); return P(q) } }]
+      lines.forEach((l, i) => {
+        const from = i === 0 ? () => P(1) : () => ({ x: lines[i - 1].right, y: lines[i - 1].y + lines[i - 1].h * .6 })
+        steps.push({ d: 320, f: (q) => { const a = from(), e = ease(q); return { x: lerp(a.x, l.left, e), y: lerp(a.y, l.y + l.h * .6, e) - Math.sin(Math.PI * q) * 20 } } })
+        steps.push({ d: 70 * l.chars.length, f: (q) => { const x = lerp(l.left, l.right, q); l.chars.forEach((c) => c.el.classList.toggle('on', c.x + c.w / 2 <= x + 1)); return { x, y: l.y + l.h * .6 + Math.sin(q * 40) * 3 } } })
+      })
+      const last = lines.at(-1)
+      steps.push({ d: 600, f: (q) => { const e = ease(q); return { x: lerp(last.right, st.clientWidth + 60, e), y: lerp(last.y + last.h * .6, -40, e) } } })
+      if (reduce) { path.style.strokeDashoffset = 0; chars.forEach((c) => c.el.classList.add('on')); pen.remove(); return }
+      let i = 0, t0 = performance.now()
+      const tick = (now) => {
+        let q = Math.min(1, (now - t0) / steps[i].d)
+        const p = steps[i].f(q)
+        pen.style.transform = `translate(${p.x}px, ${p.y}px) rotate(32deg)`
+        if (q >= 1) { i++; t0 = now; if (i >= steps.length) return }
+        st._raf = requestAnimationFrame(tick)
+      }
+      st._raf = requestAnimationFrame(tick)
+    },
+    reset(st) { st.querySelectorAll('.bio .ch').forEach((c) => c.classList.remove('on')) },
+  },
+
+  splash: {
+    play(st) {
+      const pol = local(st, st.querySelector('.pol'))
+      inkSplash(st, st.clientWidth / 2, pol.y + pol.h + 26, () => st.querySelector('.splash-text').classList.add('show'))
+    },
+    reset(st) { st.querySelector('.splash-text').classList.remove('show') },
+  },
+
+  combo: {
+    play(st) {
+      const pol = local(st, st.querySelector('.pol'))
+      inkSplash(st, st.clientWidth / 2, pol.cy + 44, () => {
+        st.classList.add('flipped')
+        later(st, 650, () => st.querySelector('.splash-text').classList.add('show'))
+      }, 1.32)
+    },
+    reset(st) { st.classList.remove('flipped'); st.querySelector('.splash-text').classList.remove('show') },
+  },
+
+  cycle: {
+    everyClick: true,
+    n: 0,
+    list: [
+      ['wave hello', (st, pol, p) => {
+        pol.animate({ rotate: ['-4deg', '6deg', '-10deg', '6deg', '-4deg'] }, { duration: dur(700) })
+        const n = gen(st, `<p class="note show" style="left:${p.x + p.w - 10}px;top:${p.y - 10}px;rotate:10deg">hey! 👋</p>`)
+        n.animate([{ scale: .3 }, { scale: 1.15 }, { scale: 1 }], { duration: dur(400), easing: 'cubic-bezier(.3,1.6,.5,1)' })
+      }],
+      ['ink splash', (st, pol, p) => {
+        inkSplash(st, st.clientWidth / 2, p.y + p.h + 26, () => gen(st, `<p class="splash-text show" style="top:${p.y + p.h + 22}px">say hi →<br>@harshaag_25</p>`))
+      }],
+      ['sticker burst', (st, pol, p) => {
+        pol.animate({ translate: ['0 0', '-5px 2px', '5px -2px', '0 0'] }, { duration: dur(300), iterations: 2 })
+        const at = `style="left:${p.cx}px;top:${p.cy}px"`
+        burst(st, [
+          [`<div class="tsk" ${at}><img src="assets/monster-cat.png" alt="" width="54"></div>`, -118, -62, -14],
+          [`<div class="tsk" ${at}><img src="assets/spidey.png" alt="" width="74"></div>`, 120, -58, 12],
+          [`<div class="tsk word pow" ${at}>POW!</div>`, -122, 72, -10],
+          [`<div class="tsk word sugoi" ${at}>SUGOI!</div>`, 124, 80, 8],
+          [`<div class="tsk star" ${at}>★</div>`, 0, 150, 0],
+        ], 300)
+      }],
+      ['camera flash', (st, pol, p) => {
+        const fl = gen(st, '<div class="flash"></div>')
+        fl.animate([{ opacity: 0 }, { opacity: .95, offset: .15 }, { opacity: 0 }], { duration: dur(520), fill: 'forwards' })
+        pol.animate([{ scale: 1 }, { scale: 1.3, offset: .7 }, { scale: 1.22 }], { duration: dur(600), easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' })
+        gen(st, `<p class="note show" style="left:0;right:0;top:${p.y + p.h + 40}px">*click* 📸 say cheese</p>`)
+      }],
+      ['dizzy spin', (st, pol, p) => {
+        pol.animate({ rotate: ['-4deg', '356deg'] }, { duration: dur(900), easing: 'cubic-bezier(.5,0,.2,1)' })
+        later(st, 700, () => gen(st, `<p class="note show" style="left:0;right:0;top:${p.y + p.h + 34}px">ok ok, enough clicking 😵‍💫<br><span style="font-size:17px;color:#6c675d">(it starts again)</span></p>`))
+      }],
+    ],
+    play(st) {
+      const pol = st.querySelector('.pol'), p = local(st, pol), [name, run] = this.list[this.n % this.list.length]
+      st.querySelector('.count').textContent = `click ${this.n % this.list.length + 1} of ${this.list.length}: ${name}`
+      this.n++
+      run(st, pol, p)
+    },
+    reset() {},
+  },
+}
+
+document.querySelectorAll('.stage').forEach((st) => {
+  st._t = []
+  const fx = FX[st.dataset.fx]
+  let on = false
+  const reset = () => {
+    st._t.forEach(clearTimeout); st._t = []; cancelAnimationFrame(st._raf)
+    st.querySelectorAll('*').forEach((e) => e.getAnimations().forEach((a) => a.cancel()))
+    st.querySelectorAll('.gen').forEach((e) => e.remove())
+    fx.reset(st); st.classList.remove('on'); on = false
+  }
+  const play = () => { st.classList.add('on'); on = true; fx.play(st) }
+  st.querySelector('[data-photo]').addEventListener('click', () => { if (fx.everyClick) { reset(); setTimeout(play, 40) } else on ? reset() : play() })
+  st.querySelector('.replay').addEventListener('click', () => { reset(); if (fx.everyClick) { fx.n = 0; st.querySelector('.count').textContent = 'click the photo' } else setTimeout(play, 40) })
+})
+</script>
+</body>
+</html>
