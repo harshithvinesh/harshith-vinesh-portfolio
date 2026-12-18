@@ -7,7 +7,7 @@
 <meta name="description" content="Harshith's portfolio, written by hand with a fountain pen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
 <style>
 :root {
@@ -15,6 +15,7 @@
   --serif: 'Instrument Serif', Georgia, serif;
   --hand: 'Caveat', 'Bradley Hand', cursive;
   --sans: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+  --bold: 'Anton', Impact, 'Arial Narrow', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { overflow-x: clip; }
@@ -91,16 +92,143 @@ section.block { padding-top: clamp(110px, 13vw, 170px); }
 .step p { color: var(--muted); font-size: 16px; margin-top: 6px; max-width: 34ch; }
 .step .icon { width: 140px; height: 120px; }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 46px 34px; margin-top: 64px; }
-.card { position: relative; display: block; background: #fff; padding: 12px 12px 18px; box-shadow: 0 18px 34px -22px rgba(40, 30, 10, .45), 0 1px 0 rgba(0,0,0,.04);
-  transform: rotate(var(--r)) translateY(18px); opacity: 0; transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .45s; }
-.card.in { opacity: 1; transform: rotate(var(--r)); }
-.card.in:hover { transform: rotate(0deg) translateY(-6px); }
-.card::before { content: ''; position: absolute; left: 50%; top: -12px; width: 92px; height: 26px; translate: -50% 0; rotate: -2deg; background: rgba(232, 222, 190, .8); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.card img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #eee; }
-.card h3 { font: 700 30px/1.1 var(--hand); color: var(--ink); margin-top: 12px; }
-.card p { font-size: 14px; color: var(--muted); line-height: 1.45; }
-.card .tag { position: absolute; right: 18px; top: 20px; padding: 2px 8px; border-radius: 4px; background: var(--text); color: #fff; font: 700 10px var(--sans); letter-spacing: .12em; }
+/* builder passport: the work section as a stamp book */
+.pp { --pw: min(450px, calc((100vw - 2 * clamp(18px, 5vw, 56px) - 20px) / 2)); --ph: clamp(560px, 62vw, 610px); position: relative; margin-top: 64px; display: grid; justify-items: center; gap: 22px; opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
+.pp.in { opacity: 1; transform: none; }
+.pp-book { --navy: #1b2560;
+  position: relative; display: grid; grid-template-columns: var(--pw) var(--pw); height: var(--ph); padding: 10px; border-radius: 12px; perspective: 2400px; touch-action: pan-y;
+  transform: translateX(calc((var(--pw) + 10px) / -2)) rotate(-1.2deg); transition: transform .9s cubic-bezier(.2,.8,.2,1), background 0s, box-shadow 0s; }
+.pp.open .pp-book { transform: none; background: var(--navy); box-shadow: 0 30px 50px -30px rgba(20,20,50,.55);
+  transition: transform .9s cubic-bezier(.2,.8,.2,1), background 0s .9s, box-shadow 0s .9s; }
+.pp.open .pp-book::after { content: ''; position: absolute; z-index: -1; left: calc(50% + 34px); bottom: -34px; width: 16px; height: 48px; background: var(--tomato); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
+.pp:not(.open) .pp-l { visibility: hidden; }
+.pp-cover { position: absolute; z-index: 4; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: left center; transform-style: preserve-3d;
+  transition: transform .9s cubic-bezier(.45,.05,.25,1), opacity .9s, visibility 0s; }
+.pp.open .pp-cover { transform: rotateY(-180deg); visibility: hidden; transition: transform .9s cubic-bezier(.45,.05,.25,1), opacity .9s, visibility 0s .9s; }
+.pp-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.pp-fback { transform: rotateY(180deg); }
+.pp-cover .pp-fback { background: var(--navy); padding: 10px 0 10px 10px; border-radius: 12px 4px 4px 12px; }
+.pp-front { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 100%; padding: 56px 26px 46px; border-radius: 4px 14px 14px 4px; color: #e6c77f; cursor: pointer;
+  background: radial-gradient(120% 80% at 30% 12%, rgba(255,255,255,.11), transparent 60%), linear-gradient(90deg, rgba(0,0,0,.4), transparent 8%), var(--navy);
+  box-shadow: inset 0 0 0 12px var(--navy), inset 0 0 0 13px rgba(230,199,127,.4), 0 26px 40px -24px rgba(15,20,60,.7); transition: filter .25s; }
+.pp-front:hover { filter: brightness(1.12); }
+.pp-title { font: 700 clamp(20px, 2.6vw, 28px)/1.25 var(--sans); letter-spacing: .32em; text-transform: uppercase; text-align: center; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 -1px 0 rgba(255,255,255,.15); }
+.pp-crest { width: 50%; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)); }
+.pp-name { font: italic 400 clamp(24px, 3vw, 32px) var(--serif); text-shadow: 0 1px 0 rgba(0,0,0,.5); }
+.pp-chip { display: flex; align-items: center; gap: 10px; font: 700 12px var(--sans); letter-spacing: .3em; }
+.pp-leaf { position: absolute; z-index: 3; top: 10px; bottom: 10px; width: var(--pw); transform-style: preserve-3d; pointer-events: none; }
+
+.sheet { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 24px 26px 16px; background-color: #fbf8f0;
+  background-image: repeating-radial-gradient(circle at 50% 115%, transparent 0 11px, rgba(15,76,92,.05) 11px 12px); }
+.side-l > .sheet, .side-l.sheet { border-radius: 6px 2px 2px 6px; box-shadow: inset -20px 0 24px -20px rgba(40,30,10,.4); }
+.side-r > .sheet, .side-r.sheet { border-radius: 2px 6px 6px 2px; box-shadow: inset 20px 0 24px -20px rgba(40,30,10,.4); }
+.pp-l, .pp-r { position: relative; min-width: 0; }
+.pg-top { display: flex; justify-content: space-between; gap: 10px; font: 700 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.pg-no { margin-top: auto; padding-top: 8px; text-align: center; font: 500 12px var(--sans); color: var(--muted); }
+.mrz { margin-top: 16px; font: 500 11px/1.6 ui-monospace, Menlo, monospace; letter-spacing: .14em; color: var(--muted); word-break: break-all; }
+
+.id-row { display: grid; grid-template-columns: 40% 1fr; gap: 18px; margin-top: 24px; align-items: start; }
+.id-photo { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid #fff; rotate: -2deg; filter: saturate(.8) contrast(1.05); box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); }
+.id-dl dt { font: 700 10px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.id-dl dd { font: 400 20px/1.15 var(--serif); margin: 2px 0 12px; }
+.id-sign { font: 600 40px/1 var(--hand); color: var(--ink); rotate: -4deg; margin: 18px 0 0 8px; }
+
+.pg-index h3 { font: 400 clamp(26px, 3vw, 34px)/1.05 var(--serif); margin-top: 16px; }
+.ix-hint { font: 600 19px var(--hand); color: var(--ink); }
+.ix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; margin-top: 12px; }
+.ix button { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px; border-radius: 10px; transition: background .2s, transform .2s; }
+.ix button:hover { background: rgba(15,76,92,.07); transform: translateY(-2px); }
+.ix .stamp { height: 66px; width: auto; max-width: 100%; }
+.ix span { font: 600 16px/1.05 var(--hand); color: var(--ink); text-align: center; }
+
+.snap { position: relative; display: block; width: 94%; margin: 30px auto 0; padding: 10px 10px 14px; background: #fff; rotate: var(--r); box-shadow: 0 14px 24px -16px rgba(40,30,10,.55); transition: rotate .3s; }
+a.snap:hover { rotate: 0deg; }
+.snap::before { content: ''; position: absolute; left: 50%; top: -12px; width: 92px; height: 26px; translate: -50% 0; rotate: -2deg; background: rgba(232, 222, 190, .85); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.snap img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #eee; }
+.pg-photo h3 { font: 700 clamp(28px, 3vw, 36px)/1.05 var(--hand); color: var(--ink); margin-top: 22px; }
+.pg-photo p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+
+.visa-stamp { display: block; width: 66%; max-width: 240px; margin: 18px auto 4px; }
+.visa-stamp:has(.rect) { width: 82%; max-width: 290px; margin-top: 34px; }
+.visa-stamp .stamp { display: block; width: 100%; height: auto; }
+.visa-dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed rgba(22,22,26,.2); font-size: 15px; line-height: 1.35; }
+.visa-dl dt { font: 700 10px/2.2 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.pg-visa .visit { align-self: flex-start; margin-top: 18px; padding: 11px 18px; font-size: 14px; }
+.pg-visa .soon { margin-top: 14px; font: 600 22px var(--hand); color: var(--ink); }
+
+.stamp { overflow: visible; opacity: .9; mix-blend-mode: multiply; transform: rotate(var(--rot)); }
+.st-ring { font: 700 14px var(--sans); letter-spacing: .14em; }
+.st-kind { font-family: var(--serif); font-style: italic; }
+.st-year, .st-small { font: 700 12px var(--sans); letter-spacing: .28em; }
+.st-name { font-family: var(--sans); font-weight: 700; letter-spacing: .04em; }
+@keyframes thunk { 0% { opacity: 0; transform: scale(1.7) rotate(var(--rot)); } 60% { opacity: 1; transform: scale(.94) rotate(var(--rot)); } 100% { opacity: .9; transform: scale(1) rotate(var(--rot)); } }
+/* flags and travel stickers */
+.pp-flag { position: absolute; z-index: 2; right: 6px; top: 46px; width: 112px; rotate: 9deg; filter: drop-shadow(0 4px 5px rgba(40,30,10,.28)); }
+.pp-wave { transform-origin: 7px 30px; animation: wave 2.6s ease-in-out infinite; }
+@keyframes wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(.95); } }
+.pp-travel { position: absolute; z-index: 2; right: 16px; bottom: 30px; width: 136px; height: auto; rotate: var(--tilt); filter: drop-shadow(0 6px 6px rgba(40,30,10,.25)); transition: rotate .3s, scale .3s; }
+.pp-travel:hover { rotate: 0deg; scale: 1.08; }
+.pg-id .pp-travel { bottom: 96px; width: 136px; }
+.pp-in { width: 22px; height: auto; vertical-align: -2px; margin-left: 4px; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+/* reel extras: bold number pages, coin, exit stamp, tabs, hello tag, leaf shadows */
+.sheet.c-red { background-color: #ff5a36; color: #16161a; }
+.sheet.c-blue { background-color: #2343c4; color: #fff; }
+.c-red .pg-top, .c-red .pg-no { color: rgba(22,22,26,.6); }
+.c-blue .pg-top, .c-blue .pg-no { color: rgba(255,255,255,.7); }
+.huge { font: 400 clamp(150px, 20vw, 250px)/.88 var(--bold); margin-top: 22px; }
+.huge-sub { font: italic 400 30px/1.1 var(--serif); }
+.kinds { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 26px; }
+.kinds li { padding: 4px 11px; border-radius: 999px; background: rgba(22,22,26,.13); font: 500 13px var(--sans); }
+.live-list { list-style: none; display: grid; gap: 4px; margin-top: 20px; }
+.live-list a { font: 600 26px var(--hand); border-bottom: 1.5px solid rgba(255,255,255,.45); }
+.soon-n { margin-top: 12px; font-size: 14px; opacity: .8; }
+.pp-coin { position: absolute; right: 22px; bottom: 44px; width: 84px; rotate: 12deg; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
+.pg-sum h3 { font: 400 clamp(28px, 3vw, 36px)/1.05 var(--serif); margin-top: 14px; }
+.nums { display: grid; gap: 12px; margin-top: 22px; }
+.nums div { display: flex; align-items: center; gap: 14px; }
+.nums dt { min-width: 2.4ch; font: 400 56px/1 var(--bold); color: #2343c4; }
+.nums mark { display: inline-block; padding: 3px 9px; background: var(--hl); color: #16161a; font: 600 13px var(--sans); rotate: -1.5deg; }
+.ship { font: 400 clamp(62px, 7.6vw, 92px)/.92 var(--bold); color: #ff5a36; text-transform: uppercase; margin-top: 22px; }
+.ship-sub { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.ship-row { display: flex; align-items: center; gap: 20px; margin: 26px 0 24px; }
+.pp-exit { width: 150px; rotate: -7deg; opacity: .85; mix-blend-mode: multiply; }
+.ship-row .pp-coin { position: static; width: 96px; }
+.pg-ship .btn { align-self: flex-start; }
+.pp-hello { position: absolute; right: -26px; bottom: 92px; width: 118px; rotate: -10deg; filter: drop-shadow(0 6px 7px rgba(0,0,0,.35)); }
+.pp-tab { position: absolute; z-index: -1; box-shadow: 0 3px 6px rgba(40,30,10,.2); }
+.pp-tab-top { left: 70%; top: -44px; width: 108px; height: 54px; padding: 6px 9px; rotate: 2deg; background: #bfe3d8; color: #0f4c5c; font: 700 7px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.pp-tab-top b { display: block; font: 700 17px/1.1 var(--hand); letter-spacing: 0; text-transform: none; }
+.pp-tab-stub { left: 56%; bottom: -32px; width: 124px; height: 48px; padding: 18px 12px 6px; rotate: -1.5deg; background: #fff linear-gradient(90deg, #fff 0 0) no-repeat;
+  background-image: repeating-linear-gradient(90deg, #16161a 0 2px, transparent 2px 4px, #16161a 4px 5px, transparent 5px 8px, #16161a 8px 11px, transparent 11px 13px); background-size: 100px 22px; background-position: 12px 20px; background-repeat: no-repeat; }
+.pp-leaves { position: absolute; z-index: 6; top: -90px; left: 50%; width: 100vw; height: calc(100% + 180px); color: #1f3a1a; opacity: .17; mix-blend-mode: multiply; pointer-events: none;
+  transform: translateX(-50%); animation: leaves 16s ease-in-out infinite alternate; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+@keyframes leaves { from { transform: translateX(-50%) rotate(0deg); } to { transform: translateX(calc(-50% + 34px)) translateY(16px) rotate(1.4deg); } }
+.pp-r .big.fresh { opacity: 0; }
+.pp-r .big.fresh.go { animation: thunk .42s cubic-bezier(.3,1.3,.5,1) both; }
+/* rubber stamp + ink pad on the desk: it inks each new visa stamp */
+.pp-desk { position: absolute; z-index: 5; left: calc(50% - var(--pw) - 10px); top: calc(var(--ph) + 18px); width: 160px; height: 120px; pointer-events: none; opacity: 0; transition: opacity .4s; }
+.pp.open .pp-desk { opacity: 1; transition-delay: .9s; }
+.pp-pad { position: absolute; left: 0; bottom: 0; width: 160px; filter: drop-shadow(0 8px 10px rgba(40,30,10,.25)); }
+.pp-stamper { --c: var(--ink); position: absolute; left: 48px; bottom: 22px; width: 64px; transform-origin: 50% 100%; filter: drop-shadow(0 10px 10px rgba(40,30,10,.28)); }
+
+.pp-ctrl { display: flex; align-items: center; gap: 14px; margin-top: 26px; }
+.pp-ctrl[hidden] { display: none; }
+.pp-arrow { width: 46px; height: 46px; border-radius: 50%; font-size: 20px; box-shadow: inset 0 0 0 1.5px var(--text); transition: background .2s, color .2s, opacity .2s; }
+.pp-arrow:hover:not(:disabled) { background: var(--text); color: #fff; }
+.pp-arrow:disabled { opacity: .3; cursor: default; }
+.pp-at { min-width: 150px; text-align: center; font: 600 22px var(--hand); color: var(--ink); }
+.pp-close { margin-left: 6px; font-size: 14px; border-bottom: 1.5px solid currentColor; }
+.pp-hint { margin-top: 20px; font: 600 24px var(--hand); color: var(--ink); }
+@media (max-width: 720px) {
+  .pp { --pw: min(440px, calc(100vw - 2 * clamp(18px, 5vw, 56px) - 20px)); --ph: 650px; }
+  .pp-book { grid-template-columns: var(--pw); transform: rotate(-1.2deg); }
+  .pp-l, .pp-desk { display: none; }
+  .pp-cover { left: 0; width: 100%; }
+  .pp.open .pp-cover { transform: rotateY(-100deg); opacity: 0; }
+  .pp.open .pp-book::after { left: 40px; }
+  .pp-ctrl { gap: 8px; }
+  .pp-at { min-width: 110px; font-size: 19px; }
+}
 
 .contact { position: relative; text-align: center; padding-bottom: 90px; }
 .contact h2 { margin-left: auto; margin-right: auto; }
@@ -181,15 +309,11 @@ body.photo-open #pen { opacity: 0; }
   .stk-can { width: 50px; top: 72px; right: 16px; }
 }
 body.static .stk { opacity: 1; scale: 1; transition: none; }
-@media (max-width: 900px) {
-  .cards { grid-template-columns: repeat(2, 1fr); }
-}
 @media (max-width: 720px) {
   .nav .links { display: none; }
   .steps { gap: 70px; }
   .step, .step:nth-child(even) { grid-template-columns: auto 1fr; margin-left: 0; }
   .step .icon { grid-column: 2; }
-  .cards { grid-template-columns: 1fr; gap: 50px; max-width: 420px; margin-left: auto; margin-right: auto; }
   .hint { font-size: 20px; padding: 0 20px; }
   .bottle { width: 70px; bottom: 74px; }
   .dip-note { right: calc(clamp(16px, 5vw, 70px) + 74px); bottom: 130px; font-size: 19px; }
@@ -197,7 +321,10 @@ body.static .stk { opacity: 1; scale: 1; transition: none; }
   .contact .links { flex-direction: column; gap: 10px; align-items: center; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .writes .ch, .reveal, .fade, .card { transition: none !important; }
+  .writes .ch, .reveal, .fade, .pp { transition: none !important; }
+  .pp-cover, .pp-book { transition: none !important; }
+  .pp-r .big.fresh { opacity: .9; animation: none; }
+  .pp-wave, .pp-leaves { animation: none; }
   #pen { display: none; }
   .pol-inner { transition: none; }
 }
@@ -324,7 +451,56 @@ body.static .stk { opacity: 1; scale: 1; transition: none; }
   <section class="wrap block work" id="work">
     <p class="kicker reveal">Selected work</p>
     <h2 class="writes" id="work-h">Things I've made.</h2>
-    <div class="cards" id="cards"></div>
+    <div class="pp" id="pp">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
+      <svg class="pp-leaves" id="pp-leaves" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="pp-book" id="pp-book">
+        <span class="pp-tab pp-tab-top" aria-hidden="true">greetings from<b id="pp-tab-city"></b></span>
+        <span class="pp-tab pp-tab-stub" aria-hidden="true"></span>
+        <div class="pp-l side-l" id="pp-l"></div>
+        <div class="pp-r side-r" id="pp-r"></div>
+        <div class="pp-cover" id="pp-cover">
+          <button class="pp-face pp-front" id="pp-open" type="button" aria-expanded="false" aria-label="Open my builder passport: every project I've made, stamped">
+            <span class="pp-title">Builder<br>Passport</span>
+            <svg class="pp-crest" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="60" cy="60" r="38" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path id="crest-ring" d="M 60 107 A 47 47 0 1 1 60 13 A 47 47 0 1 1 60 107" fill="none"/>
+              <text fill="currentColor" style="font: 700 8.5px var(--sans); letter-spacing: .3em"><textPath href="#crest-ring" startOffset="50%" text-anchor="middle">WEBSITES · AUTOMATIONS · AI</textPath></text>
+              <path d="M50 36 L70 36 L67 62 L61 88 L60 91 L59 88 L53 62 Z" fill="currentColor"/>
+              <circle cx="60" cy="66" r="2.6" fill="#1b2560"/><path d="M60 68 L60 89" stroke="#1b2560" stroke-width="1.2"/>
+            </svg>
+            <span class="pp-name" id="pp-name"></span>
+            <svg class="pp-hello" viewBox="0 0 130 84" aria-hidden="true"><rect x="2" y="2" width="126" height="80" rx="8" fill="#e8343a" stroke="#fff" stroke-width="3"/><text x="65" y="23" text-anchor="middle" fill="#fff" style="font: 400 17px var(--bold); letter-spacing: .12em">HELLO</text><text x="65" y="33" text-anchor="middle" fill="#fff" style="font: 700 6.5px var(--sans); letter-spacing: .2em">MY NAME IS</text><rect x="8" y="39" width="114" height="35" rx="3" fill="#fff"/><text id="pp-hello-name" x="65" y="66" text-anchor="middle" fill="#16161a" style="font: 700 25px var(--hand)"></text></svg>
+            <span class="pp-chip"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><rect x="1" y="1" width="28" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="15" cy="10" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1 10 H10.5 M19.5 10 H29" stroke="currentColor" stroke-width="1.5"/></svg>2026</span>
+          </button>
+          <div class="pp-face pp-fback side-l" id="pp-back" inert></div>
+        </div>
+      </div>
+      <div class="pp-desk" aria-hidden="true">
+        <svg class="pp-pad" viewBox="0 0 160 46">
+          <rect x="1" y="8" width="158" height="37" rx="8" fill="#2f3440"/><rect x="1" y="4" width="158" height="36" rx="8" fill="#5a6172"/>
+          <rect x="10" y="10" width="140" height="24" rx="5" fill="#1d2029"/>
+          <rect x="11" y="11" width="35" height="22" rx="4" fill="var(--ink)"/><rect x="46" y="11" width="35" height="22" fill="#2343c4"/><rect x="81" y="11" width="35" height="22" fill="#ff5a36"/><rect x="114" y="11" width="35" height="22" rx="4" fill="#1b2560"/>
+          <rect x="11" y="11" width="138" height="6" rx="3" fill="#fff" opacity=".12"/>
+        </svg>
+        <svg class="pp-stamper" id="pp-stamper" viewBox="0 0 64 104">
+          <defs><linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#7a4a22"/><stop offset=".4" stop-color="#c38a52"/><stop offset="1" stop-color="#6b3f1c"/></linearGradient></defs>
+          <ellipse cx="32" cy="17" rx="17" ry="15" fill="url(#wood)"/><ellipse cx="27" cy="11" rx="6" ry="3.5" fill="#fff" opacity=".22"/>
+          <path d="M26 30 L38 30 L41 62 L23 62 Z" fill="url(#wood)"/>
+          <rect x="10" y="60" width="44" height="8" rx="2" fill="url(#gold)"/>
+          <rect x="6" y="68" width="52" height="24" rx="3" fill="url(#wood)"/>
+          <rect x="8" y="92" width="48" height="10" rx="2" fill="var(--c)"/>
+        </svg>
+      </div>
+      <p class="pp-hint" id="pp-hint"></p>
+      <div class="pp-ctrl" id="pp-ctrl" hidden>
+        <button class="pp-arrow" id="pp-prev" type="button" aria-label="Previous page">←</button>
+        <span class="pp-at" id="pp-at" aria-live="polite"></span>
+        <button class="pp-arrow" id="pp-next" type="button" aria-label="Next page">→</button>
+        <button class="pp-close" id="pp-close" type="button">close</button>
+      </div>
+    </div>
   </section>
 
   <section class="wrap block contact" id="contact">
@@ -382,6 +558,8 @@ const ME = {
   subline: 'Web developer and designer from Hanamkonda. I make websites that look good and automations that quietly do the boring work, so small businesses get their evenings back.',
   aboutHeading: 'Part designer, part builder, fully caffeinated.',  // PLACEHOLDER: prompt default
   about: "I'm a 3rd-year B.Tech student in Hanamkonda who designs and builds for real businesses between classes, together with my friend Pranit. Most of my work is websites and WhatsApp automations that save owners hours every week, and I built my own finance app, Know Your Money, just to see if I could. The long-term plan is my own Jarvis.",
+  city: 'Hanamkonda, India',                                       // passport ID page
+  trade: 'websites + automations',
   email: 'harshithshiva28@gmail.com',
   instagram: { label: '@harshaag_25', url: 'https://instagram.com/harshaag_25' },
 }
@@ -392,15 +570,21 @@ const STEPS = [ // PLACEHOLDER: prompt default process
   { title: 'Build', line: 'I build it, with updates on WhatsApp as it comes together.', icon: 'build' },
   { title: 'Launch', line: 'We put it live, and I stay a message away after.', icon: 'launch' },
 ]
+// icon + flag colours = the project's own flag; short = its travel sticker. kind, stack and year show on the passport stamps. PLACEHOLDER: year is 2026 for all; an empty stack hides that row
 const WORK = [
-  { id: 'refill', name: 'WhatsApp Refill Reminder', link: 'https://github.com/harshithvinesh/automations/tree/main/whatsapp-refill-reminder-n8n', line: 'An n8n automation that reminds patients on WhatsApp before their medicine runs out. The pharmacist approves orders in a Google Sheet. Also built in Python.', image: 'assets/work/refill.jpg', demo: false },
-  { id: 'kym', name: 'Know Your Money', link: 'none', line: 'My own finance app: it reads my bank texts and statements, sorts the spending, and draws the charts in ink.', image: 'assets/work/kym.jpg', demo: false }, // PLACEHOLDER: add a live link
-  { id: 'snake', name: 'Snake AI', link: 'https://harshithvinesh.github.io/snake-ai/', line: 'An AI that taught itself Snake with Q-learning in 4 seconds of training. It now averages 28 apples a game. Watch it play live.', image: 'assets/work/snake.jpg', demo: false },
+  { id: 'refill', icon: 'pill', flag: ['#25a266', '#ffffff'], short: 'Refill Town', kind: 'Automation', stack: 'n8n, Google Sheets, WhatsApp Cloud API, Python', year: '2026', name: 'WhatsApp Refill Reminder', link: 'https://github.com/harshithvinesh/automations/tree/main/whatsapp-refill-reminder-n8n', line: 'An n8n automation that reminds patients on WhatsApp before their medicine runs out. The pharmacist approves orders in a Google Sheet. Also built in Python.', image: 'assets/work/refill.jpg', demo: false },
+  { id: 'kym', icon: 'rupee', flag: ['#16161a', '#ff5a36'], short: 'Know Your Money', kind: 'App', stack: 'React, Express, PostgreSQL', year: '2026', name: 'Know Your Money', link: 'none', line: 'My own finance app: it reads my bank texts and statements, sorts the spending, and draws the charts in ink.', image: 'assets/work/kym.jpg', demo: false }, // PLACEHOLDER: add a live link
+  { id: 'snake', icon: 'snake', flag: ['#2343c4', '#9ae66e'], short: 'Snake AI', kind: 'AI', stack: 'Python, Q-learning', year: '2026', name: 'Snake AI', link: 'https://harshithvinesh.github.io/snake-ai/', line: 'An AI that taught itself Snake with Q-learning in 4 seconds of training. It now averages 28 apples a game. Watch it play live.', image: 'assets/work/snake.jpg', demo: false },
   // earlier projects (kept, Dec 16)
-  { id: 'lwl', name: 'Loaded with Love', link: 'none', line: 'An online gift shop for a home business, with a full store and orders.', image: 'assets/work/lwl.jpg', demo: false },
-  { id: 'kettle', name: 'Kettle Lane Café', link: 'https://kettle-lane-demo.vercel.app', line: 'A café site with the menu, table booking on WhatsApp and scan-to-order.', image: 'assets/work/kettle.jpg', demo: false },
-  { id: 'banyan', name: 'Banyan Strength', link: 'none', line: 'A gym site with a WhatsApp renewal-reminder automation behind it.', image: 'assets/work/banyan.jpg', demo: false },
-  { id: 'lotus', name: 'Little Lotus', link: 'none', line: 'A play school site: programmes, a day at school and admissions.', image: 'assets/work/lotus.jpg', demo: false },
+  { id: 'lwl', icon: 'gift', flag: ['#d995a2', '#fff9f3'], short: 'Loaded with Love', kind: 'Store', stack: 'React, Node, MongoDB', year: '2026', name: 'Loaded with Love', link: 'none', line: 'An online gift shop for a home business, with a full store and orders.', image: 'assets/work/lwl.jpg', demo: false },
+  { id: 'kettle', icon: 'cup', flag: ['#8a5a2e', '#f6e3c4'], short: 'Kettle Lane', kind: 'Website', stack: '', year: '2026', name: 'Kettle Lane Café', link: 'https://kettle-lane-demo.vercel.app', line: 'A café site with the menu, table booking on WhatsApp and scan-to-order.', image: 'assets/work/kettle.jpg', demo: false },
+  { id: 'banyan', icon: 'dumbbell', flag: ['#1b2560', '#ffb300'], short: 'Banyan', kind: 'Website', stack: '', year: '2026', name: 'Banyan Strength', link: 'none', line: 'A gym site with a WhatsApp renewal-reminder automation behind it.', image: 'assets/work/banyan.jpg', demo: false },
+  { id: 'lotus', icon: 'lotus', flag: ['#e889a3', '#ffffff'], short: 'Little Lotus', kind: 'Website', stack: '', year: '2026', name: 'Little Lotus', link: 'none', line: 'A play school site: programmes, a day at school and admissions.', image: 'assets/work/lotus.jpg', demo: false },
+]
+// extra numbers for the passport's "2026, by the numbers" page (keep them true)
+const NUMBERS = [
+  { n: '28', label: "apples a game, Snake AI's average", hl: '#9ae66e' },
+  { n: '4s', label: 'of training for it to learn Snake', hl: '#8fb3ff' },
 ]
 // my ink: deep teal first, then the dip cycle: blue-black → cobalt → tomato
 const INKS = ['#0f4c5c', '#1b2560', '#2343c4', '#ff5a36']
@@ -430,18 +614,210 @@ $('#about-text').textContent = ME.about
 $('#skills').innerHTML = SKILLS.map((s) => `<li>${esc(s)}</li>`).join('')
 $('#hint').textContent = coarse ? 'scroll down. the pen keeps writing ✎' : 'psst… draw anywhere up here, then scroll. the pen keeps going ✎'
 $('#steps').innerHTML = STEPS.map((s, i) => `<div class="step"><div class="num">${i + 1}</div><div><h3 class="writes">${esc(s.title)}</h3><p class="reveal">${esc(s.line)}</p></div><div class="icon" data-icon="${s.icon}"></div></div>`).join('')
-const tilts = [-1.6, 1.2, -0.6]
-$('#cards').innerHTML = WORK.map((w, i) => {
-  const tag = w.link && w.link !== 'none' ? 'a' : 'div'
-  return `<${tag} class="card" style="--r:${tilts[i % 3]}deg" ${tag === 'a' ? `href="${esc(w.link)}" target="_blank" rel="noopener"` : ''}>
-    ${w.demo ? '<span class="tag">DEMO</span>' : ''}<img src="${esc(w.image)}" alt="${esc(w.name)}" loading="lazy" width="480" height="300">
-    <h3>${esc(w.name)}</h3><p>${esc(w.line)}</p></${tag}>`
-}).join('')
 const say = $('#say'); say.textContent = `say hi to ${first} ↗`; say.href = `mailto:${ME.email}?subject=${encodeURIComponent(`Hi ${first} 👋`)}`
 $('#ig').textContent = ME.instagram.label; $('#ig').href = ME.instagram.url
 $('#mail').textContent = ME.email; $('#mail').href = `mailto:${ME.email}`
 $('#foot-left').textContent = `© ${name} · written by hand, built with Claude Code`
 $('#hi').textContent = `hi, i'm ${name}`
+
+/* ---------- builder passport: every project as a stamped page ---------- */
+{
+  const live = (w) => w.link && w.link !== 'none'
+  const STAMP_INKS = ['var(--ink)', '#2343c4', '#ff5a36', '#1b2560']
+  let sid = 0 // fresh textPath ids each render, so a copy on a turning leaf never points at a removed path
+  function stamp(w, i, cls = '') {
+    const c = STAMP_INKS[i % STAMP_INKS.length], rot = [-8, 6, -3, 10, -12, 4, -6][i % 7]
+    const status = live(w) ? 'LIVE' : 'COMING SOON', name = esc(w.name.toUpperCase())
+    const head = `class="stamp ${i % 2 ? 'rect' : 'round'} ${cls}" style="--c:${c};--rot:${rot}deg" aria-hidden="true"`
+    if (i % 2 === 0) {
+      const id = `ring${sid++}`
+      return `<svg ${head} viewBox="0 0 200 200"><g filter="url(#worn)" fill="var(--c)">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="var(--c)" stroke-width="5"/><circle cx="100" cy="100" r="80" fill="none" stroke="var(--c)" stroke-width="1.5"/><circle cx="100" cy="100" r="50" fill="none" stroke="var(--c)" stroke-width="1.5"/>
+        <path id="${id}" d="M 100 166 A 66 66 0 1 1 100 34 A 66 66 0 1 1 100 166" fill="none"/>
+        <text class="st-ring"><textPath href="#${id}" startOffset="50%" text-anchor="middle">${name} ★ ${status}</textPath></text>
+        <text class="st-kind" x="100" y="106" text-anchor="middle" style="font-size:${Math.min(34, 200 / w.kind.length)}px">${esc(w.kind)}</text>
+        <text class="st-year" x="100" y="128" text-anchor="middle">${esc(w.year)}</text></g></svg>`
+    }
+    return `<svg ${head} viewBox="0 0 240 150"><g filter="url(#worn)" fill="var(--c)">
+      <rect x="5" y="5" width="230" height="140" rx="12" fill="none" stroke="var(--c)" stroke-width="5"/><rect x="15" y="15" width="210" height="120" rx="6" fill="none" stroke="var(--c)" stroke-width="1.5"/>
+      <text class="st-small" x="120" y="44" text-anchor="middle">${esc(w.kind.toUpperCase())} · ${esc(w.year)}</text>
+      <text class="st-name" x="120" y="88" text-anchor="middle" style="font-size:${Math.min(30, 250 / w.name.length)}px">${name}</text>
+      <line x1="40" x2="200" y1="102" y2="102" stroke="var(--c)" stroke-width="1.5"/>
+      <text class="st-small" x="120" y="124" text-anchor="middle">${status}</text></g></svg>`
+  }
+
+  const ICONS = { // 24 × 24, drawn in one colour
+    pill: '<g transform="rotate(-35 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8 V16 H7 A4 4 0 0 1 7 8 Z" fill="currentColor"/></g>',
+    rupee: '<path d="M6 4 H18 M6 9 H18 M6 4 H10 C15 4 15 14 10 14 H7 L16 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    snake: '<path d="M3 17 C6 11 9 21 12 15 C15 9 18 19 21 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="10" r="2.2" fill="currentColor"/>',
+    gift: '<rect x="4" y="10" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10 H21 M12 10 V20 M12 10 C9 4 5 7 12 10 C19 7 15 4 12 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
+    cup: '<path d="M5 10 H16 V15 A4 4 0 0 1 12 19 H9 A4 4 0 0 1 5 15 Z M16 11 H18 A2.5 2.5 0 0 1 18 16 H16 M8 3 C7 5 9 6 8 8 M12 3 C11 5 13 6 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    dumbbell: '<path d="M7 12 H17" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="7" width="4" height="10" rx="1.2" fill="currentColor"/><rect x="17" y="7" width="4" height="10" rx="1.2" fill="currentColor"/>',
+    lotus: '<path d="M12 4 C15 8 15 13 12 17 C9 13 9 8 12 4 Z M12 17 C8 17 4 14 3 10 C7 10 10 12 12 17 Z M12 17 C16 17 20 14 21 10 C17 10 14 12 12 17 Z M5 20 H19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
+  }
+  const icon = (n, x, y, size, col) => `<g transform="translate(${x} ${y}) scale(${size / 24})" style="color:${col}">${ICONS[n] || ''}</g>`
+  function flag(w) { // the project's own pennant, waving
+    const [bg, fg] = w.flag
+    return `<svg class="pp-flag" viewBox="0 0 116 76" aria-hidden="true"><rect x="3" y="4" width="4.5" height="70" rx="2.2" fill="#6b3f1c"/><circle cx="5.2" cy="4" r="4" fill="url(#gold)"/>
+      <g class="pp-wave"><path d="M7.5 9 L112 30 L7.5 51 Z" fill="${bg}" stroke="#fff" stroke-width="3" stroke-linejoin="round" paint-order="stroke"/><path d="M7.5 9 L112 30 L7.5 17 Z" fill="${fg}" opacity=".9"/>
+      ${icon(w.icon, 18, 20, 20, fg)}<text x="46" y="36" fill="${fg}" style="font: 700 8px var(--sans); letter-spacing: .12em">${esc(w.kind.toUpperCase())}</text></g></svg>`
+  }
+  function travel(top, mid, bottom, [bg, fg], i, ic) { // a die-cut "greetings from" luggage sticker
+    const midSize = Math.min(26, 205 / mid.length)
+    if (i % 2) return `<svg class="pp-travel" viewBox="0 0 120 120" style="--tilt:${[-9, 7, -4][i % 3]}deg" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="${bg}" stroke="#fff" stroke-width="7" paint-order="stroke"/><circle cx="60" cy="60" r="45" fill="none" stroke="${fg}" stroke-width="1.5" stroke-dasharray="3 4"/>
+      ${ic ? icon(ic, 49, 22, 22, fg) : ''}<text x="60" y="${ic ? 66 : 58}" text-anchor="middle" fill="${fg}" style="font: 700 ${Math.min(22, 120 / mid.length)}px var(--hand)">${esc(mid)}</text>
+      <text x="60" y="${ic ? 84 : 76}" text-anchor="middle" fill="${fg}" style="font: 700 7.5px var(--sans); letter-spacing: .2em">${esc(bottom.toUpperCase())}</text></svg>`
+    return `<svg class="pp-travel" viewBox="0 0 160 100" style="--tilt:${[-9, 7, -4][i % 3]}deg" aria-hidden="true"><ellipse cx="80" cy="50" rx="74" ry="44" fill="${bg}" stroke="#fff" stroke-width="7" paint-order="stroke"/><ellipse cx="80" cy="50" rx="64" ry="35" fill="none" stroke="${fg}" stroke-width="1.5" stroke-dasharray="3 4"/>
+      <text x="80" y="35" text-anchor="middle" fill="${fg}" style="font: 700 7.5px var(--sans); letter-spacing: .24em">${esc(top.toUpperCase())}</text>
+      <text x="80" y="${55 + midSize * .2}" text-anchor="middle" fill="${fg}" style="font: 700 ${midSize}px var(--hand)">${esc(mid)}</text>
+      <text x="80" y="76" text-anchor="middle" fill="${fg}" style="font: 700 7.5px var(--sans); letter-spacing: .24em">${esc(bottom.toUpperCase())}</text></svg>`
+  }
+  const INDIA = '<svg class="pp-in" viewBox="0 0 30 20" aria-label="India"><rect width="30" height="20" rx="2" fill="#138808"/><rect width="30" height="13.3" rx="2" fill="#fff"/><rect width="30" height="6.7" rx="2" fill="#FF9933"/><rect y="4" width="30" height="2.7" fill="#FF9933"/><rect y="13.3" width="30" height="2.7" fill="#138808"/><circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width=".8"/><circle cx="15" cy="10" r=".6" fill="#000080"/></svg>'
+
+  const coin = (t) => `<svg class="pp-coin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="url(#gold)"/><circle cx="50" cy="50" r="44" fill="none" stroke="#8a6416" stroke-width="3" stroke-dasharray="2 2.4"/><circle cx="50" cy="50" r="35" fill="none" stroke="#fff3c4" stroke-width="1.2" opacity=".75"/>
+    <text x="50" y="59" text-anchor="middle" fill="#6d4c10" style="font: 400 ${t.length > 2 ? 24 : 30}px var(--bold)">${t}</text><text x="50" y="32" text-anchor="middle" fill="#6d4c10" style="font: 700 7px var(--sans); letter-spacing: .3em">★ ★ ★</text></svg>`
+  { // leaf shadows over the desk, drawn once: branches from the corners, leaves in pairs
+    const rnd = (k) => { const x = Math.sin(k * 91.7) * 43758.5; return x - Math.floor(x) }
+    let out = '', k = 1
+    ;[[-40, 60, 420, 300], [1040, 20, 640, 260], [1030, 690, 620, 470], [-30, 640, 330, 470]].forEach(([x0, y0, x1, y1]) => {
+      out += `<path d="M${x0} ${y0} Q ${(x0 + x1) / 2 + 40} ${(y0 + y1) / 2 - 50} ${x1} ${y1}" stroke="currentColor" stroke-width="7" fill="none"/>`
+      const ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI
+      for (let j = 0; j <= 9; j++) {
+        const t = j / 9, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t
+        ;[-1, 1].forEach((side) => { const a = ang + side * (45 + rnd(k++) * 25), rx = 30 + rnd(k++) * 22, d = rx * 0.8
+          out += `<ellipse cx="${(x + Math.cos(a * Math.PI / 180) * d).toFixed(1)}" cy="${(y + Math.sin(a * Math.PI / 180) * d).toFixed(1)}" rx="${rx.toFixed(1)}" ry="${(rx * 0.42).toFixed(1)}" transform="rotate(${a.toFixed(1)} ${(x + Math.cos(a * Math.PI / 180) * d).toFixed(1)} ${(y + Math.sin(a * Math.PI / 180) * d).toFixed(1)})"/>` })
+      }
+    })
+    $('#pp-leaves').innerHTML = `<defs><filter id="leafblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="8"/></filter></defs><g filter="url(#leafblur)" fill="currentColor">${out}</g>`
+  }
+  $('#pp-hello-name').textContent = ME.first
+  $('#pp-tab-city').textContent = ME.city.split(',')[0]
+  const PAGES = [{ t: 'id' }, { t: 'index' }, { t: 'num' }, { t: 'live' }, ...WORK.flatMap((w, i) => [{ t: 'photo', w, i }, { t: 'visa', w, i }]), { t: 'sum' }, { t: 'ship' }]
+  const FIRST_WORK = 4 // page index of the first project
+  const parts = ME.name.toUpperCase().split(/\s+/)
+  const mrz = [`P<IND${parts.at(-1)}<<${parts.slice(0, -1).join('<')}`, `HV2026<${WORK.length}<WEBSITES<AUTOMATIONS<AI`].map((l) => l.padEnd(40, '<'))
+  function page(n, fresh = false) {
+    const p = PAGES[n], foot = `<p class="pg-no">${n + 1}</p>`
+    if (p.t === 'id') return `<div class="sheet pg-id"><p class="pg-top"><span>Builder passport</span><span>No. HV-2026</span></p>
+      <div class="id-row"><img class="id-photo" src="assets/me.jpg" alt="${esc(ME.name)}" width="300" height="400">
+      <dl class="id-dl"><dt>Holder</dt><dd>${esc(ME.name)}</dd><dt>Based in</dt><dd>${esc(ME.city)} ${INDIA}</dd><dt>Builds</dt><dd>${esc(ME.trade)}</dd><dt>Stamps</dt><dd>${WORK.length} projects, ${WORK.filter(live).length} live</dd></dl></div>
+      <p class="id-sign">${esc(ME.first)}</p>${travel('built in', ME.city.split(',')[0], 'India', ['#ff5a36', '#fff8ef'], 0)}<p class="mrz">${esc(mrz[0])}<br>${esc(mrz[1])}</p>${foot}</div>`
+    if (p.t === 'index') return `<div class="sheet pg-index"><p class="pg-top"><span>Entries</span><span>${WORK.length} stamps</span></p>
+      <h3>Every build, stamped.</h3><p class="ix-hint">tap a stamp to turn to its page</p>
+      <div class="ix">${WORK.map((w, i) => `<button type="button" data-go="${FIRST_WORK + i * 2}" aria-label="Turn to ${esc(w.name)}">${stamp(w, i)}<span>${esc(w.name)}</span></button>`).join('')}</div>${foot}</div>`
+    const lives = WORK.filter(live)
+    if (p.t === 'num') {
+      const kinds = Object.entries(WORK.reduce((o, w) => ((o[w.kind] = (o[w.kind] || 0) + 1), o), {}))
+      return `<div class="sheet c-red pg-num"><p class="pg-top"><span>By the numbers</span><span>2026</span></p>
+        <p class="huge">${WORK.length}</p><p class="huge-sub">projects built.</p>
+        <ul class="kinds">${kinds.map(([k, c]) => `<li><b>${c}</b> ${esc(k)}${c > 1 ? 's' : ''}</li>`).join('')}</ul>${foot}</div>`
+    }
+    if (p.t === 'live') return `<div class="sheet c-blue pg-live"><p class="pg-top"><span>Live right now</span><span>open them</span></p>
+      <p class="huge">${lives.length}</p><p class="huge-sub">links you can open today.</p>
+      <ul class="live-list">${lives.map((w) => `<li><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.name)} ↗</a></li>`).join('')}</ul>
+      <p class="soon-n">+${WORK.length - lives.length} more coming soon</p>${coin('HV')}${foot}</div>`
+    if (p.t === 'sum') {
+      const rows = [{ n: WORK.length, label: 'projects built', hl: '#ff8a6b' }, { n: lives.length, label: 'live links', hl: '#ffd23f' }, ...NUMBERS]
+      return `<div class="sheet pg-sum"><p class="pg-top"><span>Summary</span><span>2026</span></p><h3>2026,<br>by the numbers.</h3>
+        <dl class="nums">${rows.map((r) => `<div><dt>${esc(r.n)}</dt><dd><mark style="--hl:${r.hl}">${esc(r.label)}</mark></dd></div>`).join('')}</dl>${foot}</div>`
+    }
+    if (p.t === 'ship') return `<div class="sheet pg-ship"><p class="pg-top"><span>Next stop</span><span>2027</span></p>
+      <h3 class="ship">Ship it<br>in 2027?</h3><p class="ship-sub">Your project could be the next stamp in this book.</p>
+      <div class="ship-row"><svg class="pp-exit" viewBox="0 0 150 70" aria-hidden="true"><g filter="url(#worn)"><rect x="4" y="4" width="142" height="62" rx="6" fill="none" stroke="#16161a" stroke-width="4"/><text x="75" y="48" text-anchor="middle" fill="#16161a" style="font: 400 31px var(--bold); letter-spacing: .06em">EXIT 2026</text></g></svg>${coin('2027')}</div>
+      <a class="btn" href="#contact">Let's build yours ↗</a>${foot}</div>`
+    const { w, i } = p, no = String(i + 1).padStart(2, '0')
+    const href = live(w) ? `href="${esc(w.link)}" target="_blank" rel="noopener"` : ''
+    if (p.t === 'photo') {
+      const tag = href ? 'a' : 'div'
+      return `<div class="sheet pg-photo"><p class="pg-top"><span>Entry ${no}</span></p>
+        <${tag} class="snap" style="--r:${[-2, 1.5, -1][i % 3]}deg" ${href}><img src="${esc(w.image)}" alt="${esc(w.name)}" width="480" height="300"></${tag}>
+        ${flag(w)}<h3>${esc(w.name)}</h3><p>${esc(w.line)}</p>${foot}</div>`
+    }
+    const tag = href ? 'a' : 'div'
+    return `<div class="sheet pg-visa"><p class="pg-top"><span>Visa · entry ${no}</span><span>${esc(w.year)}</span></p>
+      <${tag} class="visa-stamp" ${href} ${href ? `aria-label="Open ${esc(w.name)}"` : ''}>${stamp(w, i, `big${fresh ? ' fresh' : ''}`)}</${tag}>
+      <dl class="visa-dl"><dt>Project</dt><dd>${esc(w.name)}</dd><dt>Type</dt><dd>${esc(w.kind)}</dd>${w.stack ? `<dt>Built with</dt><dd>${esc(w.stack)}</dd>` : ''}<dt>Status</dt><dd>${live(w) ? 'Live' : 'Coming soon'}</dd></dl>
+      ${href ? `<a class="btn visit" ${href}>Open the project ↗</a>` : '<p class="soon">link coming soon ✎</p>'}${travel('greetings from', w.short, w.kind, w.flag, i + 1, w.icon)}${foot}</div>`
+  }
+
+  const pp = $('#pp'), book = $('#pp-book'), L = $('#pp-l'), R = $('#pp-r'), back = $('#pp-back'), openB = $('#pp-open')
+  const prevB = $('#pp-prev'), nextB = $('#pp-next'), atEl = $('#pp-at'), ctrl = $('#pp-ctrl'), hint = $('#pp-hint')
+  const one = matchMedia('(max-width: 720px)') // phones: one page at a time
+  const step = () => (one.matches ? 1 : 2), start = () => (one.matches ? 0 : 1), last = PAGES.length - 1
+  let at = start(), busy = false // at = the right-hand page (or the only page on a phone)
+  $('#pp-name').textContent = ME.name
+  hint.textContent = `${coarse ? 'tap' : 'click'} the passport to open it ✎`
+  function ui() {
+    prevB.disabled = at <= start(); nextB.disabled = at >= last
+    atEl.textContent = one.matches ? `page ${at + 1} of ${PAGES.length}` : `pages ${at}–${at + 1} of ${PAGES.length}`
+  }
+  function paint(fresh = false) { R.innerHTML = page(at, fresh); if (!one.matches) L.innerHTML = page(at - 1); ui() }
+  const isOpen = () => pp.classList.contains('open')
+  function setOpen(on) {
+    if (on) { at = start(); back.innerHTML = page(0); paint() } else if (!one.matches) back.innerHTML = page(at - 1)
+    pp.classList.toggle('open', on); openB.setAttribute('aria-expanded', on); ctrl.hidden = !on; hint.hidden = on
+    if (on) setTimeout(() => nextB.focus({ preventScroll: true }), reduce ? 0 : 900)
+    else openB.focus({ preventScroll: true })
+  }
+  const stamper = $('#pp-stamper')
+  let run = null
+  function stampIt() { // dab the pad in this stamp's ink, swing over, press, go back
+    const big = R.querySelector('.big.fresh')
+    if (run) { run.a?.cancel(); clearTimeout(run.t); run.big.classList.add('go'); run = null }
+    if (!big) return
+    if (!stamper.getClientRects().length) { run = { big, t: setTimeout(() => big.classList.add('go'), 500) }; return } // phones: no desk
+    const s = stamper.getBoundingClientRect(), b = big.getBoundingClientRect()
+    const c = big.style.getPropertyValue('--c'), rot = big.style.getPropertyValue('--rot')
+    stamper.style.setProperty('--c', c)
+    const px = (STAMP_INKS.indexOf(c) - 1.5) * 35 // over that colour on the pad
+    const dx = b.left + b.width / 2 - (s.left + s.width / 2), dy = b.top + b.height / 2 - s.bottom
+    const T = (x, y, offset, r = '0deg', sy = 1) => ({ transform: `translate(${x}px, ${y}px) rotate(${r}) scaleY(${sy})`, offset, easing: 'ease-in-out' })
+    const a = stamper.animate([T(0, 0, 0), T(px, -26, .12), T(px, 3, .2, '0deg', .93), T(px, -40, .3), T(dx * .55, dy - 130, .45, '-12deg'),
+      T(dx, dy - 36, .56, rot), T(dx, dy + 2, .62, rot, .92), T(dx, dy - 60, .74, rot), T(0, 0, 1)], { duration: 1700 })
+    run = { a, big, t: setTimeout(() => big.classList.add('go'), 1700 * 0.61) }
+  }
+  const faces = (front, side, backHtml = '<div class="sheet"></div>', backSide = side) =>
+    `<div class="pp-face side-${side}">${front}</div><div class="pp-face pp-fback side-${backSide}">${backHtml}</div>`
+  function go(to) {
+    if (!one.matches && to % 2 === 0) to += 1 // the right-hand page is always odd on a spread
+    to = clamp(to, start(), last)
+    if (to === at || busy || !isOpen()) return
+    const fwd = to > at, from = at
+    if (reduce) { at = to; paint(); return }
+    busy = true
+    const leaf = document.createElement('div'); leaf.className = 'pp-leaf'
+    let frames, done
+    if (one.matches) {
+      leaf.style.left = '10px'; leaf.style.transformOrigin = 'left center'
+      if (fwd) { leaf.innerHTML = faces(page(from), 'r'); at = to; R.innerHTML = page(to, true); frames = [{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)', opacity: 0 }]; done = () => {}; stampIt() }
+      else { leaf.innerHTML = faces(page(to), 'r'); frames = [{ transform: 'rotateY(-180deg)', opacity: 0 }, { transform: 'rotateY(0)', opacity: 1 }]; done = () => { R.innerHTML = page(to) } }
+    } else if (fwd) {
+      leaf.style.left = '50%'; leaf.style.transformOrigin = 'left center'
+      leaf.innerHTML = faces(page(from), 'r', page(to - 1), 'l'); R.innerHTML = page(to, true); stampIt()
+      frames = [{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }]; done = () => { L.innerHTML = page(to - 1) }
+    } else {
+      leaf.style.left = '10px'; leaf.style.transformOrigin = 'right center'
+      leaf.innerHTML = faces(page(from - 1), 'l', page(to), 'r'); L.innerHTML = page(to - 1)
+      frames = [{ transform: 'rotateY(0)' }, { transform: 'rotateY(180deg)' }]; done = () => { R.innerHTML = page(to) }
+    }
+    at = to; ui(); book.append(leaf)
+    leaf.animate(frames, { duration: 750, easing: 'cubic-bezier(.45,.05,.25,1)' }).finished.then(() => { done(); leaf.remove(); busy = false })
+  }
+  openB.addEventListener('click', () => setOpen(true))
+  $('#pp-close').addEventListener('click', () => setOpen(false))
+  prevB.addEventListener('click', () => go(at - step()))
+  nextB.addEventListener('click', () => go(at + step()))
+  book.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go) })
+  pp.addEventListener('keydown', (e) => {
+    if (!isOpen()) return
+    if (e.key === 'ArrowRight') go(at + step()); else if (e.key === 'ArrowLeft') go(at - step()); else if (e.key === 'Escape') setOpen(false)
+  })
+  let sx = null // swipe to turn
+  book.addEventListener('pointerdown', (e) => { sx = e.clientX })
+  book.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(at + (dx < 0 ? step() : -step())) })
+  one.addEventListener('change', () => { if (!one.matches && at % 2 === 0) at += 1; if (isOpen()) paint(); else { at = start(); back.innerHTML = page(0); paint() } })
+  back.innerHTML = page(0); paint()
+}
 
 // split every written heading into words → characters
 function split(el) {
@@ -663,10 +1039,11 @@ function build() {
   writeEl(workH, reveal([work.querySelector('.kicker')], 0.1))
   const wl = linesOf(workH).at(-1)
   push(inkPiece(crPath([{ x: wl.left, y: wl.bottom + 4 }, { x: lerp(wl.left, wl.right, 0.35), y: wl.bottom + 9 }, { x: lerp(wl.left, wl.right, 0.7), y: wl.bottom + 3 }, { x: wl.right + 8, y: wl.bottom + 7 }])))
-  work.querySelectorAll('.card').forEach((card) => {
-    const r = rectOf(card), x = r.x + r.w - 6, y = r.y - 22
-    push(inkPiece(`M ${x - 16} ${y + 2} Q ${x - 10} ${y + 6} ${x - 6} ${y + 12} Q ${x + 2} ${y - 4} ${x + 16} ${y - 14}`, { onP: (q) => card.classList.toggle('in', q >= 0.4) }))
-  })
+  { const r = rectOf($('#pp-book')), x = r.x + r.w - 6, y = r.y - 22
+    push(inkPiece(`M ${x - 16} ${y + 2} Q ${x - 10} ${y + 6} ${x - 6} ${y + 12} Q ${x + 2} ${y - 4} ${x + 16} ${y - 14}`, { onP: (q) => $('#pp').classList.toggle('in', q >= 0.4) }))
+    // then down the right margin, so the thread to Contact never crosses the open book
+    const box = rectOf($('#pp')), mx = Math.min(box.x + box.w + 14, document.documentElement.clientWidth - 14)
+    push(inkPiece(crPath([at, { x: mx, y: r.y + 40 }, { x: mx - 6, y: r.y + r.h * 0.5 }, { x: mx, y: r.y + r.h + 60 }]))) }
   // Contact
   const con = $('#contact'), conH = $('#contact-h')
   thread(headStart(conH))
@@ -953,7 +1330,7 @@ addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 1
     document.body.classList.add('static')
     sizeWord(); Object.values(strokes).forEach((st) => drawStroke(st, 1))
     introDone = true; showRest(); sizeDoodle(); build(); updatePieces(Infinity)
-    document.querySelectorAll('.card').forEach((c) => c.classList.add('in'))
+    $('#pp').classList.add('in')
     return
   }
   sizeWord(); sizeDoodle(); sizePen(); build()
