@@ -95,9 +95,12 @@ section.block { padding-top: clamp(110px, 13vw, 170px); }
 /* builder passport: the work section as a stamp book */
 .pp { --pw: min(450px, calc((100vw - 2 * clamp(18px, 5vw, 56px) - 20px) / 2)); --ph: clamp(560px, 62vw, 610px); position: relative; margin-top: 64px; display: grid; justify-items: center; gap: 22px; opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s; }
 .pp.in { opacity: 1; transform: none; }
+.work .pp { z-index: 0; margin-top: 130px; }
 .pp-book { --navy: #1b2560;
-  position: relative; display: grid; grid-template-columns: var(--pw) var(--pw); height: var(--ph); padding: 10px; border-radius: 12px; perspective: 2400px; touch-action: pan-y;
-  transform: translateX(calc((var(--pw) + 10px) / -2)) rotate(-1.2deg); transition: transform .9s cubic-bezier(.2,.8,.2,1), background 0s, box-shadow 0s; }
+  position: relative; display: grid; grid-template-columns: var(--pw) var(--pw); grid-template-rows: minmax(0, 1fr); height: var(--ph); padding: 10px; border-radius: 24px; perspective: 2400px; touch-action: pan-y;
+  --shift: calc((var(--pw) + 10px) / -2); transform-origin: 75% 50%;
+  transform: perspective(1500px) translateX(var(--shift)) rotate(-1.2deg) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .9s cubic-bezier(.2,.8,.2,1), background 0s, box-shadow 0s; }
+.pp-book.tilting { transition: transform .12s linear; }
 .pp.open .pp-book { transform: none; background: var(--navy); box-shadow: 0 30px 50px -30px rgba(20,20,50,.55);
   transition: transform .9s cubic-bezier(.2,.8,.2,1), background 0s .9s, box-shadow 0s .9s; }
 .pp.open .pp-book::after { content: ''; position: absolute; z-index: -1; left: calc(50% + 34px); bottom: -34px; width: 16px; height: 48px; background: var(--tomato); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
@@ -109,8 +112,12 @@ section.block { padding-top: clamp(110px, 13vw, 170px); }
 .pp-fback { transform: rotateY(180deg); }
 .pp-cover .pp-fback { background: var(--navy); padding: 10px 0 10px 10px; border-radius: 12px 4px 4px 12px; }
 .pp-front { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 100%; padding: 56px 26px 46px; border-radius: 4px 14px 14px 4px; color: #e6c77f; cursor: pointer;
-  background: radial-gradient(120% 80% at 30% 12%, rgba(255,255,255,.11), transparent 60%), linear-gradient(90deg, rgba(0,0,0,.4), transparent 8%), var(--navy);
-  box-shadow: inset 0 0 0 12px var(--navy), inset 0 0 0 13px rgba(230,199,127,.4), 0 26px 40px -24px rgba(15,20,60,.7); transition: filter .25s; }
+  background: radial-gradient(90% 60% at calc(40% + var(--ry, 0deg) / 1deg * 3%) calc(14% - var(--rx, 0deg) / 1deg * 3%), rgba(255,255,255,.14), transparent 65%),
+    linear-gradient(90deg, rgba(0,0,0,.35), rgba(255,255,255,.07) 5%, rgba(0,0,0,.45) 7%, transparent 10%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='l' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='turbulence' baseFrequency='.13' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting surfaceScale='1.1' lighting-color='%23aaa'%3E%3CfeDistantLight azimuth='50' elevation='42'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23l)'/%3E%3C/svg%3E"), var(--navy);
+  background-blend-mode: normal, normal, soft-light;
+  box-shadow: 2px 1px 0 #f3ecdb, 3px 2px 0 #cfc5ad, 5px 3px 0 #f3ecdb, 6px 4px 0 #cfc5ad, 8px 5px 0 #141b49, 0 30px 44px -22px rgba(15,20,60,.7); transition: filter .25s; }
+.pp-front::before { content: ''; position: absolute; inset: 14px 14px 14px 34px; border: 1px solid rgba(230,199,127,.4); border-radius: 4px 8px 8px 4px; pointer-events: none; }
 .pp-front:hover { filter: brightness(1.12); }
 .pp-title { font: 700 clamp(20px, 2.6vw, 28px)/1.25 var(--sans); letter-spacing: .32em; text-transform: uppercase; text-align: center; text-shadow: 0 1px 0 rgba(0,0,0,.5), 0 -1px 0 rgba(255,255,255,.15); }
 .pp-crest { width: 50%; filter: drop-shadow(0 1px 0 rgba(0,0,0,.5)); }
@@ -120,26 +127,28 @@ section.block { padding-top: clamp(110px, 13vw, 170px); }
 
 .sheet { position: relative; height: 100%; overflow: hidden; display: flex; flex-direction: column; padding: 24px 26px 16px; background-color: #fbf8f0;
   background-image: repeating-radial-gradient(circle at 50% 115%, transparent 0 11px, rgba(15,76,92,.05) 11px 12px); }
-.side-l > .sheet, .side-l.sheet { border-radius: 6px 2px 2px 6px; box-shadow: inset -20px 0 24px -20px rgba(40,30,10,.4); }
-.side-r > .sheet, .side-r.sheet { border-radius: 2px 6px 6px 2px; box-shadow: inset 20px 0 24px -20px rgba(40,30,10,.4); }
+.side-l > .sheet, .side-l.sheet { border-radius: 16px 2px 2px 16px; box-shadow: inset -20px 0 24px -20px rgba(40,30,10,.4); }
+.side-r > .sheet, .side-r.sheet { border-radius: 2px 16px 16px 2px; box-shadow: inset 20px 0 24px -20px rgba(40,30,10,.4); }
 .pp-l, .pp-r { position: relative; min-width: 0; }
 .pg-top { display: flex; justify-content: space-between; gap: 10px; font: 700 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.pg-top .no { display: inline-block; margin-right: 8px; padding: 3px 8px; border-radius: 999px; background: #16161a; color: #fffdf6; letter-spacing: .08em; }
+.c-red .pg-top .no, .c-blue .pg-top .no { color: #fff; }
 .pg-no { margin-top: auto; padding-top: 8px; text-align: center; font: 500 12px var(--sans); color: var(--muted); }
-.mrz { margin-top: 16px; font: 500 11px/1.6 ui-monospace, Menlo, monospace; letter-spacing: .14em; color: var(--muted); word-break: break-all; }
+.mrz { margin: auto 0 34px; padding: 10px 12px; background: rgba(15,76,92,.07); font: 500 11px/1.6 ui-monospace, Menlo, monospace; letter-spacing: .14em; color: var(--muted); white-space: nowrap; overflow: hidden; }
 
-.id-row { display: grid; grid-template-columns: 40% 1fr; gap: 18px; margin-top: 24px; align-items: start; }
-.id-photo { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 6px solid #fff; rotate: -2deg; filter: saturate(.8) contrast(1.05); box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); }
+.id-row { display: grid; grid-template-columns: 54% 1fr; gap: 26px; margin-top: 24px; align-items: start; }
+.id-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; background: #fffdf6; box-shadow: 9px 9px 0 #ff5a36; }
+.id-name { font: 400 clamp(38px, 5vw, 58px)/1 var(--bold); color: #2343c4; text-transform: uppercase; white-space: nowrap; margin-top: 28px; text-shadow: 2.5px 2px 0 #ff5a36; }
 .id-dl dt { font: 700 10px var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .id-dl dd { font: 400 20px/1.15 var(--serif); margin: 2px 0 12px; }
-.id-sign { font: 600 40px/1 var(--hand); color: var(--ink); rotate: -4deg; margin: 18px 0 0 8px; }
 
 .pg-index h3 { font: 400 clamp(26px, 3vw, 34px)/1.05 var(--serif); margin-top: 16px; }
 .ix-hint { font: 600 19px var(--hand); color: var(--ink); }
-.ix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 8px; margin-top: 12px; }
-.ix button { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 8px 4px; border-radius: 10px; transition: background .2s, transform .2s; }
+.ix { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 8px; margin-top: 8px; }
+.ix button { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 6px 4px; border-radius: 10px; transition: background .2s, transform .2s; }
 .ix button:hover { background: rgba(15,76,92,.07); transform: translateY(-2px); }
-.ix .stamp { height: 66px; width: auto; max-width: 100%; }
-.ix span { font: 600 16px/1.05 var(--hand); color: var(--ink); text-align: center; }
+.ix .post { width: min(100%, 92px); rotate: var(--lean); transition: rotate .25s; }
+.ix button:hover .post { rotate: 0deg; }
 
 .snap { position: relative; display: block; width: 94%; margin: 30px auto 0; padding: 10px 10px 14px; background: #fff; rotate: var(--r); box-shadow: 0 14px 24px -16px rgba(40,30,10,.55); transition: rotate .3s; }
 a.snap:hover { rotate: 0deg; }
@@ -162,20 +171,60 @@ a.snap:hover { rotate: 0deg; }
 .st-year, .st-small { font: 700 12px var(--sans); letter-spacing: .28em; }
 .st-name { font-family: var(--sans); font-weight: 700; letter-spacing: .04em; }
 @keyframes thunk { 0% { opacity: 0; transform: scale(1.7) rotate(var(--rot)); } 60% { opacity: 1; transform: scale(.94) rotate(var(--rot)); } 100% { opacity: .9; transform: scale(1) rotate(var(--rot)); } }
+/* the desk: a ruled mat in my ink, under the book */
+.pp-mat { position: absolute; z-index: -1; top: -78px; left: 50%; width: min(100vw - 20px, 2 * var(--pw) + 180px); height: calc(var(--ph) + 240px); transform: translateX(-50%); overflow: hidden; border-radius: 14px; color: var(--ink);
+  background: linear-gradient(rgba(15,76,92,.07), rgba(15,76,92,.07)), #f4f0e4; box-shadow: 0 18px 34px -26px rgba(40,30,10,.6); }
+.pp-mat::before { content: ''; position: absolute; inset: 26px; border: 1px solid currentColor; opacity: .2;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 44px), repeating-linear-gradient(currentColor 0 1px, transparent 1px 44px); }
+.pp-mat::after { content: ''; position: absolute; inset: 20px 26px; opacity: .45;
+  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8.8px) top / 100% 5px no-repeat, repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 8.8px) bottom / 100% 5px no-repeat; }
+.pp-sign { position: absolute; right: calc(50% - var(--pw)); top: calc(var(--ph) + 34px); width: min(250px, var(--pw) - 180px); aspect-ratio: 360 / 125; } /* the pen signs here */
+.pp-mat i { position: absolute; font: 500 9px var(--sans); opacity: .6; }
+/* stitched spine */
+.pp.open .pp-book::before { content: ''; position: absolute; z-index: 4; top: 10px; bottom: 10px; left: calc(50% - 1px); width: 2px; pointer-events: none; background: repeating-linear-gradient(transparent 0 34px, #fffdf6 34px 62px); box-shadow: 0 0 5px rgba(40,30,10,.25); }
+/* fold-out: the days I built, beside the number spread */
+.pp-fold { position: absolute; z-index: -1; left: calc(100% - 4px); top: 10px; bottom: 10px; width: calc(var(--pw) * .62); overflow: hidden; border-radius: 2px 16px 16px 2px; pointer-events: none; transform-origin: left center; transform: perspective(1500px) rotateY(-100deg); visibility: hidden; transition: transform .7s cubic-bezier(.45,.05,.25,1), visibility 0s .7s; }
+.pp-peek { transition: opacity .2s; } .pp.fold .pp-peek { opacity: 0; }
+.pp.fold .pp-fold { transform: perspective(1500px) rotateY(0deg); visibility: visible; transition: transform .8s .55s cubic-bezier(.2,.9,.3,1), visibility 0s .55s; }
+.pp.open.fold .pp-book { transform: translateX(-17.3%) scale(.77); }
+.pp-fold .sheet { padding: 24px 22px; box-shadow: inset 22px 0 24px -20px rgba(40,30,10,.45); }
+.days-n { font: 400 64px/1 var(--bold); color: var(--ink); margin-top: 16px; }
+.days-n small { font: italic 400 22px var(--serif); }
+.days h4 { font: 700 10.5px var(--sans); letter-spacing: .2em; text-transform: uppercase; margin: 18px 0 8px; }
+.days ol { list-style: none; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.days li { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; font: 500 10px var(--sans); box-shadow: inset 0 0 0 1px rgba(22,22,26,.16); }
+.days li.on { background: var(--ink); color: #fff; box-shadow: none; border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%; }
+.pg-num .days { display: none; }
+/* postage stamps: one per project, its photo inside an ink blot; live projects get a postmark */
+.post { display: block; height: auto; overflow: visible; filter: drop-shadow(0 4px 5px rgba(40,30,10,.28)); }
+.post-no { font: 700 10px var(--sans); letter-spacing: .12em; }
+.post-name { font-family: var(--bold); letter-spacing: .03em; }
+.post-kind { font: 700 7px var(--sans); letter-spacing: .18em; }
+.pp-peek { position: absolute; z-index: -1; left: calc(100% - 50px); width: 96px; pointer-events: none; }
+.pp-peek.a { top: 13%; rotate: 9deg; } .pp-peek.b { top: 47%; rotate: -7deg; }
+/* opening: "every idea, every late night, every build", then the stamps tuck into the book */
+.pp-intro { position: absolute; z-index: 5; top: 0; left: 0; right: 0; height: var(--ph); display: grid; grid-template-columns: 1fr calc(var(--pw) * .8) 1fr; align-items: center; cursor: pointer; }
+.pp-intro[hidden] { display: none; }
+.pp-intro span { font: 600 clamp(34px, 5vw, 62px)/1 var(--hand); color: var(--ink); white-space: nowrap; padding: .1em; }
+.pp-intro span:first-child { justify-self: end; }
+.pp-deck { position: relative; height: 100%; }
+.pp-deck .post { position: absolute; left: 50%; top: 50%; width: 200px; margin: -125px 0 0 -100px; opacity: 0; }
+.pp.pre .pp-book { opacity: 0; }
+.pp.pre .pp-hint { visibility: hidden; }
 /* flags and travel stickers */
 .pp-flag { position: absolute; z-index: 2; right: 6px; top: 46px; width: 112px; rotate: 9deg; filter: drop-shadow(0 4px 5px rgba(40,30,10,.28)); }
 .pp-wave { transform-origin: 7px 30px; animation: wave 2.6s ease-in-out infinite; }
 @keyframes wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-4deg) scaleX(.95); } }
 .pp-travel { position: absolute; z-index: 2; right: 16px; bottom: 30px; width: 136px; height: auto; rotate: var(--tilt); filter: drop-shadow(0 6px 6px rgba(40,30,10,.25)); transition: rotate .3s, scale .3s; }
 .pp-travel:hover { rotate: 0deg; scale: 1.08; }
-.pg-id .pp-travel { bottom: 96px; width: 136px; }
+.pg-id .pp-travel { bottom: 14px; right: 20px; width: 112px; }
 .pp-in { width: 22px; height: auto; vertical-align: -2px; margin-left: 4px; border-radius: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
 /* reel extras: bold number pages, coin, exit stamp, tabs, hello tag, leaf shadows */
 .sheet.c-red { background-color: #ff5a36; color: #16161a; }
 .sheet.c-blue { background-color: #2343c4; color: #fff; }
 .c-red .pg-top, .c-red .pg-no { color: rgba(22,22,26,.6); }
 .c-blue .pg-top, .c-blue .pg-no { color: rgba(255,255,255,.7); }
-.huge { font: 400 clamp(150px, 20vw, 250px)/.88 var(--bold); margin-top: 22px; }
+.huge { font: 400 clamp(150px, 18vw, 210px)/.88 var(--bold); margin-top: 22px; }
 .huge-sub { font: italic 400 30px/1.1 var(--serif); }
 .kinds { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 26px; }
 .kinds li { padding: 4px 11px; border-radius: 999px; background: rgba(22,22,26,.13); font: 500 13px var(--sans); }
@@ -197,6 +246,7 @@ a.snap:hover { rotate: 0deg; }
 .pp-hello { position: absolute; right: -26px; bottom: 92px; width: 118px; rotate: -10deg; filter: drop-shadow(0 6px 7px rgba(0,0,0,.35)); }
 .pp-tab { position: absolute; z-index: -1; box-shadow: 0 3px 6px rgba(40,30,10,.2); }
 .pp-tab-top { left: 70%; top: -44px; width: 108px; height: 54px; padding: 6px 9px; rotate: 2deg; background: #bfe3d8; color: #0f4c5c; font: 700 7px var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+.pp.open .pp-tab-top { left: 82%; }
 .pp-tab-top b { display: block; font: 700 17px/1.1 var(--hand); letter-spacing: 0; text-transform: none; }
 .pp-tab-stub { left: 56%; bottom: -32px; width: 124px; height: 48px; padding: 18px 12px 6px; rotate: -1.5deg; background: #fff linear-gradient(90deg, #fff 0 0) no-repeat;
   background-image: repeating-linear-gradient(90deg, #16161a 0 2px, transparent 2px 4px, #16161a 4px 5px, transparent 5px 8px, #16161a 8px 11px, transparent 11px 13px); background-size: 100px 22px; background-position: 12px 20px; background-repeat: no-repeat; }
@@ -219,9 +269,37 @@ a.snap:hover { rotate: 0deg; }
 .pp-at { min-width: 150px; text-align: center; font: 600 22px var(--hand); color: var(--ink); }
 .pp-close { margin-left: 6px; font-size: 14px; border-bottom: 1.5px solid currentColor; }
 .pp-hint { margin-top: 20px; font: 600 24px var(--hand); color: var(--ink); }
+@media (max-width: 1000px) {
+  .id-row { grid-template-columns: 48% 1fr; gap: 20px; }
+  .ix .post { width: min(100%, 86px); }
+  .pp-fold .sheet { padding: 22px 18px; }
+  .pp-fold .days-n { font-size: 46px; margin-top: 12px; white-space: nowrap; }
+  .pp-fold .days-n small { font-size: 17px; }
+  .pp-fold .days h4 { margin: 12px 0 6px; }
+}
 @media (max-width: 720px) {
   .pp { --pw: min(440px, calc(100vw - 2 * clamp(18px, 5vw, 56px) - 20px)); --ph: 650px; }
-  .pp-book { grid-template-columns: var(--pw); transform: rotate(-1.2deg); }
+  .pp-book { grid-template-columns: var(--pw); --shift: 0px; transform-origin: 50% 50%; }
+  .pp-peek { left: calc(100% - 78px); }
+  .pp-fold { display: none; }
+  .pp.open.fold .pp-book { transform: none; }
+  .pg-num .days { display: block; }
+  .pp.open .pp-book::before { display: none; }
+  .pp.open .pp-tab-top { left: 60%; }
+  .pg-num .days-n { font-size: 34px; margin-top: 20px; }
+  .pg-num .days h4 { margin-top: 10px; }
+  .pg-num .days { max-width: 250px; --ink: #16161a; }
+  .pg-num .days > div:nth-of-type(1) { display: none; }
+  .pg-num .huge { font-size: 130px; }
+  .pg-num .kinds { margin-top: 14px; }
+  .pp-intro { grid-template-columns: 1fr; grid-template-rows: 1fr 280px 1fr; justify-items: center; }
+  .pp-intro span { font-size: 46px; align-self: end; }
+  .pp-intro span:first-child { justify-self: center; }
+  .pp-intro span:last-child { align-self: start; }
+  .pp-deck { width: 100%; }
+  .pp { padding-bottom: 130px; }
+  .pp-mat { height: calc(var(--ph) + 330px); }
+  .pp-sign { right: auto; left: 50%; margin-left: -125px; width: 250px; top: calc(var(--ph) + 128px); }
   .pp-l, .pp-desk { display: none; }
   .pp-cover { left: 0; width: 100%; }
   .pp.open .pp-cover { transform: rotateY(-100deg); opacity: 0; }
@@ -322,7 +400,7 @@ body.static .stk { opacity: 1; scale: 1; transition: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .writes .ch, .reveal, .fade, .pp { transition: none !important; }
-  .pp-cover, .pp-book { transition: none !important; }
+  .pp-cover, .pp-book, .pp-fold { transition: none !important; }
   .pp-r .big.fresh { opacity: .9; animation: none; }
   .pp-wave, .pp-leaves { animation: none; }
   #pen { display: none; }
@@ -454,9 +532,12 @@ body.static .stk { opacity: 1; scale: 1; transition: none; }
     <div class="pp" id="pp">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="worn"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 2.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
       <svg class="pp-leaves" id="pp-leaves" viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <div class="pp-mat" id="pp-mat" aria-hidden="true"></div>
       <div class="pp-book" id="pp-book">
         <span class="pp-tab pp-tab-top" aria-hidden="true">greetings from<b id="pp-tab-city"></b></span>
         <span class="pp-tab pp-tab-stub" aria-hidden="true"></span>
+        <div class="pp-fold" id="pp-fold"></div>
+        <span id="pp-peeks" aria-hidden="true" style="display:contents"></span>
         <div class="pp-l side-l" id="pp-l"></div>
         <div class="pp-r side-r" id="pp-r"></div>
         <div class="pp-cover" id="pp-cover">
@@ -477,6 +558,7 @@ body.static .stk { opacity: 1; scale: 1; transition: none; }
           <div class="pp-face pp-fback side-l" id="pp-back" inert></div>
         </div>
       </div>
+      <div class="pp-intro" id="pp-intro" aria-hidden="true" hidden><span>every</span><div class="pp-deck" id="pp-deck"></div><span id="pp-word"></span></div>
       <div class="pp-desk" aria-hidden="true">
         <svg class="pp-pad" viewBox="0 0 160 46">
           <rect x="1" y="8" width="158" height="37" rx="8" fill="#2f3440"/><rect x="1" y="4" width="158" height="36" rx="8" fill="#5a6172"/>
@@ -493,6 +575,7 @@ body.static .stk { opacity: 1; scale: 1; transition: none; }
           <rect x="8" y="92" width="48" height="10" rx="2" fill="var(--c)"/>
         </svg>
       </div>
+      <div class="pp-sign" id="pp-sign" aria-hidden="true"></div>
       <p class="pp-hint" id="pp-hint"></p>
       <div class="pp-ctrl" id="pp-ctrl" hidden>
         <button class="pp-arrow" id="pp-prev" type="button" aria-label="Previous page">←</button>
@@ -586,6 +669,11 @@ const NUMBERS = [
   { n: '28', label: "apples a game, Snake AI's average", hl: '#9ae66e' },
   { n: '4s', label: 'of training for it to learn Snake', hl: '#8fb3ff' },
 ]
+// days I built something, from my git history (one ink dot each on the passport's fold-out). lead = blank boxes before the 1st, weeks start Monday
+const BUILD_DAYS = [
+  { month: 'November', lead: 6, of: 30, days: [12, 15, 16, 17, 18, 20, 22, 26] },
+  { month: 'December', lead: 1, of: 31, days: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 18, 19] },
+]
 // my ink: deep teal first, then the dip cycle: blue-black → cobalt → tomato
 const INKS = ['#0f4c5c', '#1b2560', '#2343c4', '#ff5a36']
 /* ================================================================ */
@@ -621,6 +709,7 @@ $('#foot-left').textContent = `© ${name} · written by hand, built with Claude 
 $('#hi').textContent = `hi, i'm ${name}`
 
 /* ---------- builder passport: every project as a stamped page ---------- */
+let passportIn = () => {} // the pen calls this when it reaches the book
 {
   const live = (w) => w.link && w.link !== 'none'
   const STAMP_INKS = ['var(--ink)', '#2343c4', '#ff5a36', '#1b2560']
@@ -656,6 +745,21 @@ $('#hi').textContent = `hi, i'm ${name}`
     cube: '<path d="M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   }
   const icon = (n, x, y, size, col) => `<g transform="translate(${x} ${y}) scale(${size / 24})" style="color:${col}">${ICONS[n] || ''}</g>`
+  // postage stamp: perforated edge, and an ink blot as the picture window
+  const side = (n, x, y) => `l ${x * 3.25} ${y * 3.25} a 3 3 0 0 0 ${x * 6} ${y * 6} l ${x * 3.25} ${y * 3.25} `.repeat(n)
+  const PERF = `M0 0 ${side(12, 1, 0)}${side(15, 0, 1)}${side(12, -1, 0)}${side(15, 0, -1)}Z`
+  const BLOT = crPath(Array.from({ length: 15 }, (_, k) => {
+    const a = (k % 14) / 14 * Math.PI * 2 + 0.2, r = 43 * (k % 2 ? 0.86 : 1.07 + 0.09 * Math.sin((k % 14) * 2.3))
+    return { x: 75 + Math.cos(a) * r * 1.22, y: 86 + Math.sin(a) * r }
+  })) + ' Z M130 128 a4 4 0 1 0 .1 0 Z M24 46 a3 3 0 1 0 .1 0 Z'
+  function post(w, i, cls = '') {
+    const [bg, fg] = w.flag, id = `blot${sid++}`, t = w.short.toUpperCase()
+    return `<svg class="post ${cls}" viewBox="0 0 150 187.5" style="--lean:${[-3, 2, -1.5, 2.5][i % 4]}deg" aria-hidden="true"><path d="${PERF}" fill="#fffdf6"/><rect x="9" y="9" width="132" height="169.5" fill="${bg}"/>
+      <clipPath id="${id}"><path d="${BLOT}"/></clipPath><path d="${BLOT}" fill="${fg}" stroke="${fg}" stroke-width="4"/><image href="${esc(w.image)}" x="16" y="34" width="122" height="106" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>
+      <g fill="${fg}"><text class="post-no" x="17" y="26">No. ${String(i + 1).padStart(2, '0')}</text><text class="post-name" x="75" y="158" text-anchor="middle" style="font-size:${Math.min(23, 238 / t.length)}px">${esc(t)}</text>
+      <text class="post-kind" x="17" y="171">${esc(w.kind.toUpperCase())}</text><text class="post-kind" x="133" y="171" text-anchor="end">${esc(w.year)}</text></g>
+      ${live(w) ? `<g transform="rotate(-14 122 30)" fill="none" stroke="#16161a" stroke-width="1.6" opacity=".72"><circle cx="126" cy="28" r="17" fill="#fffdf6" fill-opacity=".82"/><circle cx="126" cy="28" r="13"/><path d="M107 20 q-6 -4 -12 0 t-12 0 t-12 0 M107 28 q-6 -4 -12 0 t-12 0 t-12 0 M107 36 q-6 -4 -12 0 t-12 0 t-12 0"/><text x="126" y="31.5" text-anchor="middle" fill="#16161a" stroke="none" style="font: 700 9px var(--sans); letter-spacing: .08em">LIVE</text></g>` : ''}</svg>`
+  }
   function flag(w) { // the project's own pennant, waving
     const [bg, fg] = w.flag
     return `<svg class="pp-flag" viewBox="0 0 116 76" aria-hidden="true"><rect x="3" y="4" width="4.5" height="70" rx="2.2" fill="#6b3f1c"/><circle cx="5.2" cy="4" r="4" fill="url(#gold)"/>
@@ -694,25 +798,29 @@ $('#hi').textContent = `hi, i'm ${name}`
   $('#pp-tab-city').textContent = ME.city.split(',')[0]
   const PAGES = [{ t: 'id' }, { t: 'index' }, { t: 'num' }, { t: 'live' }, ...WORK.flatMap((w, i) => [{ t: 'photo', w, i }, { t: 'visa', w, i }]), { t: 'sum' }, { t: 'ship' }]
   const FIRST_WORK = 4 // page index of the first project
+  const built = BUILD_DAYS.reduce((n, m) => n + m.days.length, 0)
+  const DAYS = `<div class="days"><p class="days-n">${built} <small>days of building.</small></p>${BUILD_DAYS.map((m) => `<div><h4>${m.month}</h4><ol>${Array.from({ length: m.of }, (_, d) => `<li ${m.days.includes(d + 1) ? 'class="on"' : ''} ${d ? '' : `style="grid-column-start:${m.lead + 1}"`}>${d + 1}</li>`).join('')}</ol></div>`).join('')}</div>`
+  const no2 = (n) => `<b class="no">№ ${String(n).padStart(2, '0')}</b>`
+  let idSrc = 'assets/me.jpg' // swapped for a halftone print of it once the photo has loaded
   const parts = ME.name.toUpperCase().split(/\s+/)
   const mrz = [`P<IND${parts.at(-1)}<<${parts.slice(0, -1).join('<')}`, `HV2026<${WORK.length}<WEBSITES<AUTOMATIONS<AI`].map((l) => l.padEnd(40, '<'))
   function page(n, fresh = false) {
     const p = PAGES[n], foot = `<p class="pg-no">${n + 1}</p>`
-    if (p.t === 'id') return `<div class="sheet pg-id"><p class="pg-top"><span>Builder passport</span><span>No. HV-2026</span></p>
-      <div class="id-row"><img class="id-photo" src="assets/me.jpg" alt="${esc(ME.name)}" width="300" height="400">
-      <dl class="id-dl"><dt>Holder</dt><dd>${esc(ME.name)}</dd><dt>Based in</dt><dd>${esc(ME.city)} ${INDIA}</dd><dt>Builds</dt><dd>${esc(ME.trade)}</dd><dt>Stamps</dt><dd>${WORK.length} projects, ${WORK.filter(live).length} live</dd></dl></div>
-      <p class="id-sign">${esc(ME.first)}</p>${travel('built in', ME.city.split(',')[0], 'India', ['#ff5a36', '#fff8ef'], 0)}<p class="mrz">${esc(mrz[0])}<br>${esc(mrz[1])}</p>${foot}</div>`
-    if (p.t === 'index') return `<div class="sheet pg-index"><p class="pg-top"><span>Entries</span><span>${WORK.length} stamps</span></p>
+    if (p.t === 'id') return `<div class="sheet pg-id"><p class="pg-top"><span>${no2(1)}Builder passport</span><span>HV-2026</span></p>
+      <div class="id-row"><img class="id-photo" src="${idSrc}" alt="${esc(ME.name)}" width="300" height="400">
+      <dl class="id-dl"><dt>Based in</dt><dd>${esc(ME.city)} ${INDIA}</dd><dt>Builds</dt><dd>${esc(ME.trade)}</dd><dt>Days of building</dt><dd>${built}</dd><dt>Stamps</dt><dd>${WORK.length} projects, ${WORK.filter(live).length} live</dd></dl></div>
+      <p class="id-name">${esc(ME.name)}</p>${travel('built in', ME.city.split(',')[0], 'India', ['#ff5a36', '#fff8ef'], 0)}<p class="mrz">${esc(mrz[0])}<br>${esc(mrz[1])}</p>${foot}</div>`
+    if (p.t === 'index') return `<div class="sheet pg-index"><p class="pg-top"><span>${no2(2)}Entries</span><span>${WORK.length} stamps</span></p>
       <h3>Every build, stamped.</h3><p class="ix-hint">tap a stamp to turn to its page</p>
-      <div class="ix">${WORK.map((w, i) => `<button type="button" data-go="${FIRST_WORK + i * 2}" aria-label="Turn to ${esc(w.name)}">${stamp(w, i)}<span>${esc(w.name)}</span></button>`).join('')}</div>${foot}</div>`
+      <div class="ix">${WORK.map((w, i) => `<button type="button" data-go="${FIRST_WORK + i * 2}" aria-label="Turn to ${esc(w.name)}">${post(w, i)}</button>`).join('')}</div>${foot}</div>`
     const lives = WORK.filter(live)
     if (p.t === 'num') {
       const kinds = Object.entries(WORK.reduce((o, w) => ((o[w.kind] = (o[w.kind] || 0) + 1), o), {}))
-      return `<div class="sheet c-red pg-num"><p class="pg-top"><span>By the numbers</span><span>2026</span></p>
+      return `<div class="sheet c-red pg-num"><p class="pg-top"><span>${no2(3)}What I built</span><span>2026</span></p>
         <p class="huge">${WORK.length}</p><p class="huge-sub">projects built.</p>
-        <ul class="kinds">${kinds.map(([k, c]) => `<li><b>${c}</b> ${esc(k)}${c > 1 ? 's' : ''}</li>`).join('')}</ul>${foot}</div>`
+        <ul class="kinds">${kinds.map(([k, c]) => `<li><b>${c}</b> ${esc(k)}${c > 1 ? 's' : ''}</li>`).join('')}</ul>${DAYS}${foot}</div>`
     }
-    if (p.t === 'live') return `<div class="sheet c-blue pg-live"><p class="pg-top"><span>Live right now</span><span>open them</span></p>
+    if (p.t === 'live') return `<div class="sheet c-blue pg-live"><p class="pg-top"><span>${no2(4)}Live right now</span><span>open them</span></p>
       <p class="huge">${lives.length}</p><p class="huge-sub">links you can open today.</p>
       <ul class="live-list">${lives.map((w) => `<li><a href="${esc(w.link)}" target="_blank" rel="noopener">${esc(w.name)} ↗</a></li>`).join('')}</ul>
       <p class="soon-n">+${WORK.length - lives.length} more coming soon</p>${coin('HV')}${foot}</div>`
@@ -753,9 +861,10 @@ $('#hi').textContent = `hi, i'm ${name}`
   }
   function paint(fresh = false) { R.innerHTML = page(at, fresh); if (!one.matches) L.innerHTML = page(at - 1); ui() }
   const isOpen = () => pp.classList.contains('open')
+  const fold = () => pp.classList.toggle('fold', isOpen() && PAGES[at].t === 'live')
   function setOpen(on) {
     if (on) { at = start(); back.innerHTML = page(0); paint() } else if (!one.matches) back.innerHTML = page(at - 1)
-    pp.classList.toggle('open', on); openB.setAttribute('aria-expanded', on); ctrl.hidden = !on; hint.hidden = on
+    pp.classList.toggle('open', on); openB.setAttribute('aria-expanded', on); ctrl.hidden = !on; hint.hidden = on; fold()
     if (on) setTimeout(() => nextB.focus({ preventScroll: true }), reduce ? 0 : 900)
     else openB.focus({ preventScroll: true })
   }
@@ -783,7 +892,7 @@ $('#hi').textContent = `hi, i'm ${name}`
     to = clamp(to, start(), last)
     if (to === at || busy || !isOpen()) return
     const fwd = to > at, from = at
-    if (reduce) { at = to; paint(); return }
+    if (reduce) { at = to; paint(); fold(); return }
     busy = true
     const leaf = document.createElement('div'); leaf.className = 'pp-leaf'
     let frames, done
@@ -800,7 +909,7 @@ $('#hi').textContent = `hi, i'm ${name}`
       leaf.innerHTML = faces(page(from - 1), 'l', page(to), 'r'); L.innerHTML = page(to - 1)
       frames = [{ transform: 'rotateY(0)' }, { transform: 'rotateY(180deg)' }]; done = () => { R.innerHTML = page(to) }
     }
-    at = to; ui(); book.append(leaf)
+    at = to; ui(); fold(); book.append(leaf)
     leaf.animate(frames, { duration: 750, easing: 'cubic-bezier(.45,.05,.25,1)' }).finished.then(() => { done(); leaf.remove(); busy = false })
   }
   openB.addEventListener('click', () => setOpen(true))
@@ -817,6 +926,81 @@ $('#hi').textContent = `hi, i'm ${name}`
   book.addEventListener('pointerup', (e) => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) go(at + (dx < 0 ? step() : -step())) })
   one.addEventListener('change', () => { if (!one.matches && at % 2 === 0) at += 1; if (isOpen()) paint(); else { at = start(); back.innerHTML = page(0); paint() } })
   back.innerHTML = page(0); paint()
+  $('#pp-peeks').innerHTML = post(WORK[2], 2, 'pp-peek a') + post(WORK[3], 3, 'pp-peek b')
+
+  $('#pp-fold').innerHTML = `<div class="sheet"><p class="pg-top"><span>2026, day by day</span></p>${DAYS}</div>`
+  $('#pp-mat').innerHTML = Array.from({ length: 26 }, (_, k) => `<i style="left:${26 + (k + 1) * 44 - 4}px;top:6px">${k + 1}</i><i style="left:8px;top:${26 + (k + 1) * 44 - 6}px">${k + 1}</i>`).join('')
+  { // halftone the passport photo: cobalt dots, bigger where it is darker
+    const im = new Image()
+    im.onload = () => {
+      try {
+        const W = 100, H = 133, k = 6, src = document.createElement('canvas'), out = document.createElement('canvas')
+        src.width = W; src.height = H; out.width = W * k; out.height = H * k
+        const a = src.getContext('2d', { willReadFrequently: true }), o = out.getContext('2d'), cw = im.width * 0.75
+        a.drawImage(im, (im.width - cw) / 2, 0, cw, im.height, 0, 0, W, H)
+        const px = a.getImageData(0, 0, W, H).data
+        const tone = Array.from({ length: W * H }, (_, i) => px[i * 4] * 0.3 + px[i * 4 + 1] * 0.59 + px[i * 4 + 2] * 0.11)
+        const sorted = [...tone].sort((x, y) => x - y), lo = sorted[tone.length * 0.03 | 0], hi = sorted[tone.length * 0.97 | 0] || 255
+        o.fillStyle = '#fffdf6'; o.fillRect(0, 0, W * k, H * k); o.fillStyle = '#2343c4'
+        for (let y = 0; y < H; y++) for (let x = y % 2; x < W; x += 2) {
+          const r = Math.sqrt(1 - clamp((tone[y * W + x] - lo) / (hi - lo))) * k * 1.05
+          if (r > 0.6) { o.beginPath(); o.arc((x + 0.5) * k, (y + 0.5) * k, r, 0, 7); o.fill() }
+        }
+        idSrc = out.toDataURL('image/png')
+        document.querySelectorAll('.id-photo').forEach((e) => { e.src = idSrc }); back.innerHTML = isOpen() ? back.innerHTML : page(0)
+      } catch (e) { /* opened straight from disk: keep the plain photo */ }
+    }
+    im.src = 'assets/me.jpg'
+  }
+
+  // the closed book leans towards the pointer (or a sideways drag on a phone)
+  const level = () => { book.classList.remove('tilting'); book.style.setProperty('--rx', '0deg'); book.style.setProperty('--ry', '0deg') }
+  if (!reduce) {
+    pp.addEventListener('pointermove', (e) => {
+      if (isOpen() || pp.classList.contains('pre')) return
+      const r = openB.getBoundingClientRect(), x = clamp((e.clientX - r.left) / r.width, -0.4, 1.4) - 0.5, y = clamp((e.clientY - r.top) / r.height, -0.2, 1.2) - 0.5
+      book.classList.add('tilting'); book.style.setProperty('--ry', `${(x * 30).toFixed(1)}deg`); book.style.setProperty('--rx', `${(y * -16).toFixed(1)}deg`)
+    })
+    ;['pointerleave', 'pointercancel'].forEach((t) => pp.addEventListener(t, level))
+    openB.addEventListener('click', level)
+  }
+
+  // opening, once per visit to the page: stamps shuffle past the words, then tuck into the book
+  const intro = $('#pp-intro'), deck = $('#pp-deck'), word = $('#pp-word')
+  let inView = false, played = reduce, timers = []
+  const write = (el) => el.animate([{ clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% -10% -20% 0)' }], { duration: 380, easing: 'ease-out' })
+  function land(quick) { // the book arrives and its bits slide out of the sides
+    timers.forEach(clearTimeout); timers = []
+    if (!pp.classList.contains('pre')) return
+    pp.classList.remove('pre'); played = true
+    if (quick) { intro.hidden = true; return }
+    book.animate([{ opacity: 0, transform: `${getComputedStyle(book).transform} scale(.55) rotateY(-70deg)` }, { opacity: 1, offset: 0.35 }, {}], { duration: 900, easing: 'cubic-bezier(.2,.9,.25,1)' })
+    ;[...deck.children].forEach((el, k) => el.animate([{}, { transform: 'scale(.45)', opacity: 0 }], { duration: 420, delay: k * 25, easing: 'ease-in', fill: 'forwards' }))
+    book.querySelectorAll('.pp-peek, .pp-tab').forEach((el, k) => el.animate([{ translate: el.matches('.pp-peek') ? '-60px 0' : el.matches('.pp-tab-top') ? '0 50px' : '0 -50px' }, { translate: '0 0' }], { duration: 500, delay: 700 + k * 110, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' }))
+    intro.animate([{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }], { duration: 1500 }).finished.then(() => { intro.hidden = true })
+  }
+  passportIn = () => {
+    if (played || !inView || !pp.classList.contains('in')) return
+    played = true; intro.hidden = false
+    deck.innerHTML = WORK.map((w, i) => post(w, i)).join('')
+    write(intro.firstElementChild)
+    const says = { 0: 'idea.', 2: 'late night.', 5: 'build.' }, beat = 340
+    ;[...deck.children].forEach((el, k) => timers.push(setTimeout(() => {
+      if (says[k]) { word.textContent = says[k]; write(word) }
+      const r = [-9, 7, -4, 11, -7, 5, -2][k % 7], x = [-26, 22, -10, 30, -18, 12, 0][k % 7]
+      el.animate([{ opacity: 0, transform: `translate(${x * 3}px, 60px) rotate(${r * 3}deg) scale(.7)` }, { opacity: 1, transform: `translate(${x}px, 0) rotate(${r}deg)` }], { duration: 360, easing: 'cubic-bezier(.2,1.3,.4,1)', fill: 'forwards' })
+    }, 250 + k * beat)))
+    timers.push(setTimeout(land, 250 + WORK.length * beat + 450))
+  }
+  if (!reduce) {
+    pp.classList.add('pre')
+    new IntersectionObserver(([e]) => {
+      inView = e.intersectionRatio >= 0.45
+      if (!inView && e.boundingClientRect.top < 0) land(true); else passportIn() // scrolled past it: just show the book
+    }, { threshold: [0, 0.05, 0.45] }).observe(book)
+    intro.addEventListener('click', () => land(true)) // tap to skip
+    openB.addEventListener('focus', () => land(true))
+  }
 }
 
 // split every written heading into words → characters
@@ -967,6 +1151,36 @@ function inkPiece(d, { tx = 0, ty = 0, s = 1, width = 2.6, onP } = {}) {
   return { kind: 'ink', path: p, L, len: L * s, start: at(0), end: at(1), point: at, p: -1, onP,
     apply(q) { p.style.strokeDashoffset = L * (1 - q) } }
 }
+/* my autograph: pen strokes in a 360 × 125 box, thick on the way down and thin on the way up, like a nib */
+const SIGN = [
+  [[6, 40], [13, 24], [25, 17], [29, 30], [25, 58], [18, 88], [9, 101], [2, 94]], // H, left
+  [[64, 6], [58, 32], [51, 64], [43, 92], [32, 99], [27, 86], [37, 66], [56, 56], [72, 58], [66, 57], [60, 68], [64, 79], [73, 71], [77, 59], [77, 74], [84, 78], [90, 66], [92, 59], [97, 62], [96, 75], [102, 78], [109, 62], [113, 72], [108, 80], [116, 77], [127, 50], [131, 20], [126, 16], [122, 44], [120, 79], [127, 63], [134, 63], [135, 77], [142, 75], [147, 63], [147, 76], [154, 76], [161, 48], [163, 28], [159, 60], [160, 77], [167, 74], [177, 42], [180, 14], [174, 14], [171, 46], [169, 79], [177, 65], [184, 66], [185, 77], [194, 73], [203, 66]], // H, right → arshith
+  [[146, 37], [164, 33], [186, 27]], // the t's bar
+  [[148, 50], [150, 52]], // the i's dot
+  [[210, 28], [217, 23], [223, 44], [228, 88], [237, 60], [250, 22], [264, 6], [270, 12], [262, 34], [258, 60], [260, 77], [267, 66], [270, 64], [271, 77], [278, 65], [282, 67], [283, 77], [291, 71], [293, 64], [287, 66], [288, 77], [297, 72], [302, 65], [304, 76], [312, 50], [315, 26], [310, 26], [307, 78], [315, 68], [321, 76], [338, 72], [349, 78], [330, 92], [262, 100], [160, 106], [70, 113], [44, 120], [92, 117], [200, 108], [352, 99]], // Vinesh, and the line under it
+]
+function signPiece(pts, { tx, ty, s }) {
+  const g = document.createElementNS(NS, 'g')
+  const line = catmull(pts.map(([x, y]) => ({ x: tx + s * (x + (80 - y) * 0.22), y: ty + s * y })), 1.2), segs = []
+  let len = 0, w = 1; const cum = [0]
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1], b = line[i], d = Math.hypot(b.x - a.x, b.y - a.y) || 0.01
+    len += d; cum.push(len)
+    const down = clamp((b.y - a.y) / d * 0.8 + 0.25), ends = Math.min(1, 0.35 + i / 14, 0.35 + (line.length - i) / 26)
+    w = lerp(w, (0.9 + 2.5 * down) * ends, 0.28)
+    const p = document.createElementNS(NS, 'path'); p.setAttribute('d', `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} L ${b.x.toFixed(1)} ${b.y.toFixed(1)}`); p.style.strokeWidth = w.toFixed(2); p.style.display = 'none'
+    g.appendChild(p); segs.push(p)
+  }
+  inkSvg.appendChild(g)
+  const idx = (q) => { const t = q * len; let i = 0; while (i < cum.length - 1 && cum[i] < t) i++; return i }
+  let shown = 0
+  return { kind: 'ink', path: g, len, start: line[0], end: line.at(-1), point: (q) => line[idx(q)], p: -1,
+    apply(q) { const n = q >= 1 ? segs.length : idx(q); while (shown < n) segs[shown++].style.display = ''; while (shown > n) segs[--shown].style.display = 'none' } }
+}
+function autograph(push) {
+  const r = rectOf($('#pp-sign')), s = r.w / 360
+  SIGN.forEach((pts) => push(signPiece(pts, { tx: r.x, ty: r.y, s })))
+}
 function writePiece(line, onP) {
   const len = line.right - line.left
   return { kind: 'write', line, len, start: writePoint(line, 0), end: writePoint(line, len), point: (q) => writePoint(line, q * len), p: -1, onP,
@@ -1040,10 +1254,11 @@ function build() {
   const wl = linesOf(workH).at(-1)
   push(inkPiece(crPath([{ x: wl.left, y: wl.bottom + 4 }, { x: lerp(wl.left, wl.right, 0.35), y: wl.bottom + 9 }, { x: lerp(wl.left, wl.right, 0.7), y: wl.bottom + 3 }, { x: wl.right + 8, y: wl.bottom + 7 }])))
   { const r = rectOf($('#pp-book')), x = r.x + r.w - 6, y = r.y - 22
-    push(inkPiece(`M ${x - 16} ${y + 2} Q ${x - 10} ${y + 6} ${x - 6} ${y + 12} Q ${x + 2} ${y - 4} ${x + 16} ${y - 14}`, { onP: (q) => $('#pp').classList.toggle('in', q >= 0.4) }))
+    push(inkPiece(`M ${x - 16} ${y + 2} Q ${x - 10} ${y + 6} ${x - 6} ${y + 12} Q ${x + 2} ${y - 4} ${x + 16} ${y - 14}`, { onP: (q) => { $('#pp').classList.toggle('in', q >= 0.4); passportIn() } }))
     // then down the right margin, so the thread to Contact never crosses the open book
     const box = rectOf($('#pp')), mx = Math.min(box.x + box.w + 14, document.documentElement.clientWidth - 14)
-    push(inkPiece(crPath([at, { x: mx, y: r.y + 40 }, { x: mx - 6, y: r.y + r.h * 0.5 }, { x: mx, y: r.y + r.h + 60 }]))) }
+    push(inkPiece(crPath([at, { x: mx, y: r.y + 40 }, { x: mx - 6, y: r.y + r.h * 0.5 }, { x: mx, y: r.y + r.h + 20 }])))
+    autograph(push) } // and sign the mat
   // Contact
   const con = $('#contact'), conH = $('#contact-h')
   thread(headStart(conH))
@@ -1331,6 +1546,8 @@ addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(relayout, 1
     sizeWord(); Object.values(strokes).forEach((st) => drawStroke(st, 1))
     introDone = true; showRest(); sizeDoodle(); build(); updatePieces(Infinity)
     $('#pp').classList.add('in')
+    inkSvg.setAttribute('width', '100%'); inkSvg.setAttribute('height', document.documentElement.scrollHeight)
+    autograph((pc) => { pc.path.style.stroke = INK; pc.apply(1) })
     return
   }
   sizeWord(); sizeDoodle(); sizePen(); build()
