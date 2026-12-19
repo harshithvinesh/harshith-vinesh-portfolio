@@ -153,9 +153,9 @@ section.block { padding-top: clamp(110px, 13vw, 170px); }
 .snap { position: relative; display: block; width: 94%; margin: 30px auto 0; padding: 10px 10px 14px; background: #fff; rotate: var(--r); box-shadow: 0 14px 24px -16px rgba(40,30,10,.55); transition: rotate .3s; }
 a.snap:hover { rotate: 0deg; }
 .snap::before { content: ''; position: absolute; left: 50%; top: -12px; width: 92px; height: 26px; translate: -50% 0; rotate: -2deg; background: rgba(232, 222, 190, .85); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
-.snap img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #eee; }
+.snap img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; background: #eee; }
 .pg-photo h3 { font: 700 clamp(28px, 3vw, 36px)/1.05 var(--hand); color: var(--ink); margin-top: 22px; }
-.pg-photo p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.pg-photo p:not(.pg-top, .pg-no) { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
 
 .visa-stamp { display: block; width: 66%; max-width: 240px; margin: 18px auto 4px; }
 .visa-stamp:has(.rect) { width: 82%; max-width: 290px; margin-top: 34px; }
@@ -230,6 +230,7 @@ a.snap:hover { rotate: 0deg; }
 .kinds li { padding: 4px 11px; border-radius: 999px; background: rgba(22,22,26,.13); font: 500 13px var(--sans); }
 .live-list { list-style: none; display: grid; gap: 4px; margin-top: 20px; }
 .live-list a { font: 600 26px var(--hand); border-bottom: 1.5px solid rgba(255,255,255,.45); }
+@media (min-width: 721px) { .pg-live .huge { font-size: 140px; } .pg-live .live-list { margin-top: 14px; gap: 0; } .pg-live .live-list a { font-size: 24px; } }
 .soon-n { margin-top: 12px; font-size: 14px; opacity: .8; }
 .pp-coin { position: absolute; right: 22px; bottom: 44px; width: 84px; rotate: 12deg; filter: drop-shadow(0 6px 6px rgba(0,0,0,.3)); }
 .pg-sum h3 { font: 400 clamp(28px, 3vw, 36px)/1.05 var(--serif); margin-top: 14px; }
@@ -661,7 +662,7 @@ const WORK = [
   // earlier projects (kept, Dec 16)
   { id: 'lwl', icon: 'gift', flag: ['#d995a2', '#fff9f3'], short: 'Loaded with Love', kind: 'Store', stack: 'React, Node, MongoDB', year: '2026', name: 'Loaded with Love', link: 'https://loaded-with-love.vercel.app/', line: 'An online gift shop for a home business, with a full store and orders.', image: 'assets/work/lwl.jpg', demo: false },
   { id: 'kettle', icon: 'cup', flag: ['#8a5a2e', '#f6e3c4'], short: 'Kettle Lane', kind: 'Website', stack: '', year: '2026', name: 'Kettle Lane Café', link: 'https://kettle-lane-demo.vercel.app', line: 'A café site with the menu, table booking on WhatsApp and scan-to-order.', image: 'assets/work/kettle.jpg', demo: false },
-  { id: 'banyan', icon: 'dumbbell', flag: ['#1b2560', '#ffb300'], short: 'Banyan', kind: 'Website', stack: '', year: '2026', name: 'Banyan Strength', link: 'none', line: 'A gym site with a WhatsApp renewal-reminder automation behind it.', image: 'assets/work/banyan.jpg', demo: false },
+  { id: 'nextplease', icon: 'ticket', flag: ['#2c5a51', '#f6b73c'], short: 'Next Please', kind: 'App', stack: 'JavaScript, PostgreSQL, Supabase Realtime', year: '2026', name: 'Next Please', link: 'https://next-please-delta.vercel.app/', line: 'A token queue for clinics. Patients scan a code, take a token and watch their turn on their own phone. Reception taps one button.', image: 'assets/work/nextplease.jpg', demo: false },
   { id: 'maths3d', icon: 'cube', flag: ['#f7f4ee', '#1f1b16'], short: 'Maths in 3D', kind: 'Learning', stack: 'Next.js, React Three Fiber, KaTeX', year: '2026', name: 'Maths & Physics in 3D', link: 'none', line: 'Interactive lessons from Class 11 to PhD: you drag the 3D scene, guess what happens, then see the maths. Probe, a little lab drone, takes notes.', image: 'assets/work/maths3d.jpg', demo: false },
 ]
 // extra numbers for the passport's "2026, by the numbers" page (keep them true)
@@ -741,7 +742,7 @@ let passportIn = () => {} // the pen calls this when it reaches the book
     snake: '<path d="M3 17 C6 11 9 21 12 15 C15 9 18 19 21 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="10" r="2.2" fill="currentColor"/>',
     gift: '<rect x="4" y="10" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10 H21 M12 10 V20 M12 10 C9 4 5 7 12 10 C19 7 15 4 12 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
     cup: '<path d="M5 10 H16 V15 A4 4 0 0 1 12 19 H9 A4 4 0 0 1 5 15 Z M16 11 H18 A2.5 2.5 0 0 1 18 16 H16 M8 3 C7 5 9 6 8 8 M12 3 C11 5 13 6 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
-    dumbbell: '<path d="M7 12 H17" stroke="currentColor" stroke-width="2.4"/><rect x="3" y="7" width="4" height="10" rx="1.2" fill="currentColor"/><rect x="17" y="7" width="4" height="10" rx="1.2" fill="currentColor"/>',
+    ticket: '<path d="M3 7 H21 V10 A2 2 0 0 0 21 14 V17 H3 V14 A2 2 0 0 0 3 10 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 7.5 V17" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2 2"/>',
     cube: '<path d="M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z M4 7.5 L12 12 L20 7.5 M12 12 V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>',
   }
   const icon = (n, x, y, size, col) => `<g transform="translate(${x} ${y}) scale(${size / 24})" style="color:${col}">${ICONS[n] || ''}</g>`
