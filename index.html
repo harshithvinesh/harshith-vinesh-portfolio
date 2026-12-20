@@ -291,7 +291,7 @@ a.snap:hover { rotate: 0deg; }
   .pg-num .days h4 { margin-top: 10px; }
   .pg-num .days { max-width: 250px; --ink: #16161a; }
   .pg-num .days > div:nth-of-type(1) { display: none; }
-  .pg-num .huge { font-size: 130px; }
+  .pg-num .huge { font-size: 130px; } .pg-live .huge { font-size: 106px; } .pg-live .huge-sub { font-size: 24px; } .pg-live .live-list a { font-size: 22px; }
   .pg-num .kinds { margin-top: 14px; }
   .pp-intro { grid-template-columns: 1fr; grid-template-rows: 1fr 280px 1fr; justify-items: center; }
   .pp-intro span { font-size: 46px; align-self: end; }
@@ -656,6 +656,7 @@ const STEPS = [ // PLACEHOLDER: prompt default process
 ]
 // icon + flag colours = the project's own flag; short = its travel sticker. kind, stack and year show on the passport stamps. PLACEHOLDER: year is 2026 for all; an empty stack hides that row
 const WORK = [
+  { id: 'estate', icon: 'house', flag: ['#c8502b', '#fff3dc'], short: 'Plot Desk', kind: 'AI agent', stack: 'n8n, Gemini, WhatsApp Cloud API, Google Sheets', year: '2026', name: 'AI Property Receptionist', link: 'https://github.com/harshithvinesh/automations/tree/main/whatsapp-real-estate-receptionist-n8n', line: 'An AI receptionist for plot agencies on WhatsApp. It answers in English or Telugu, understands voice notes, books site visits and alerts the agent about hot leads. A demo with made-up listings.', image: 'assets/work/estate.jpg', demo: false },
   { id: 'refill', icon: 'pill', flag: ['#25a266', '#ffffff'], short: 'Refill Town', kind: 'Automation', stack: 'n8n, Google Sheets, WhatsApp Cloud API, Python', year: '2026', name: 'WhatsApp Refill Reminder', link: 'https://github.com/harshithvinesh/automations/tree/main/whatsapp-refill-reminder-n8n', line: 'An n8n automation that reminds patients on WhatsApp before their medicine runs out. The pharmacist approves orders in a Google Sheet. Also built in Python.', image: 'assets/work/refill.jpg', demo: false },
   { id: 'kym', icon: 'rupee', flag: ['#16161a', '#ff5a36'], short: 'Know Your Money', kind: 'App', stack: 'React, Express, PostgreSQL', year: '2026', name: 'Know Your Money', link: 'https://know-your-money-iota.vercel.app/', line: 'My own finance app: it reads my bank texts and statements, sorts the spending, and draws the charts in ink.', image: 'assets/work/kym.jpg', demo: false },
   { id: 'snake', icon: 'snake', flag: ['#2343c4', '#9ae66e'], short: 'Snake AI', kind: 'AI', stack: 'Python, Q-learning', year: '2026', name: 'Snake AI', link: 'https://harshithvinesh.github.io/snake-ai/', line: 'An AI that taught itself Snake with Q-learning in 4 seconds of training. It now averages 28 apples a game. Watch it play live.', image: 'assets/work/snake.jpg', demo: false },
@@ -738,6 +739,7 @@ let passportIn = () => {} // the pen calls this when it reaches the book
 
   const ICONS = { // 24 × 24, drawn in one colour
     pill: '<g transform="rotate(-35 12 12)"><rect x="3" y="8" width="18" height="8" rx="4" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8 V16 H7 A4 4 0 0 1 7 8 Z" fill="currentColor"/></g>',
+    house: '<path d="M3 11 L12 4 L21 11 M5.5 10 V20 H18.5 V10 M10 20 V14 H14 V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     rupee: '<path d="M6 4 H18 M6 9 H18 M6 4 H10 C15 4 15 14 10 14 H7 L16 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
     snake: '<path d="M3 17 C6 11 9 21 12 15 C15 9 18 19 21 11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="21" cy="10" r="2.2" fill="currentColor"/>',
     gift: '<rect x="4" y="10" width="16" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10 H21 M12 10 V20 M12 10 C9 4 5 7 12 10 C19 7 15 4 12 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
