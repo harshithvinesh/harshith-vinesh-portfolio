@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Harshith Vinesh · portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c5c'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-style='italic' font-size='24' text-anchor='middle' fill='%23f6f2e9'%3Eh%3C/text%3E%3C/svg%3E">
 <meta name="description" content="Harshith's portfolio, written by hand with a fountain pen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1275,7 +1276,8 @@ function build() {
   push(inkPiece(`M ${hx} ${hy + 14 * k} C ${hx - 22 * k} ${hy} ${hx - 14 * k} ${hy - 16 * k} ${hx} ${hy - 6 * k} C ${hx + 14 * k} ${hy - 16 * k} ${hx + 22 * k} ${hy} ${hx} ${hy + 14 * k} Z`))
   const sealEl = $('#seal'), conR = rectOf(con)
   sealEl.style.left = hx - conR.x - 110 + 'px'; sealEl.style.top = hy - conR.y - 40 + 'px'
-  list.push({ kind: 'seal', len: 10, start: at, end: at, p: -1, point: () => at, apply(q) { sealEl.classList.toggle('on', q >= 1) } })
+  const rest = { x: Math.min(cl.right + 70, document.documentElement.clientWidth - 30), y: btn.cy + 40 } // beside the headline, not on it
+  list.push({ kind: 'seal', len: 10, start: at, end: rest, p: -1, point: () => at, apply(q) { sealEl.classList.toggle('on', q >= 1) } })
 
   // scroll budgets laid end to end on a virtual line
   let end = 0
